@@ -111,7 +111,6 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0094-simd-pair-sums`](0094-simd-pair-sums.patch) | 简化向量成对求和、清除高半部和窄化结果拼接。 | Simplify SIMD pairwise sums, zeroing of the high half and insertion of narrowed lanes. |
 | [`0095-pack-narrow-shifts`](0095-pack-narrow-shifts.patch) | 用硬件饱和打包缩短右移窄化路径，保留非饱和截断语义。 | Use packed saturation after right shifts and preserve truncation for non-saturating narrows. |
 | [`0096-packed-shift-qc`](0096-packed-shift-qc.patch) | 两层转译器对 16/32 位向量饱和右移窄化使用硬件打包，检查结果能否还原并累积 FPSR.QC。 | Pack shifted 16/32-bit vector lanes in both tiers and set sticky FPSR.QC when widening cannot recover the result. |
-| [`0097-low-pair-sums`](0097-low-pair-sums.patch) | 只求一对 32 位元素的和时一次扩宽这两个数。无符号全宽路径恢复掩码提取。 | Widen just the two input words for a single pair sum and restore masking for full-width unsigned pairs. |
 | [`0082-short-lifetimes-and-copy-exports`](0082-short-lifetimes-and-copy-exports.patch) | 单个字内的短生存期只计算一次占用掩码，出口和只通向汇合点的块跳过复制列表导出。 | Reuse a single occupancy mask for short live ranges and skip copy exports at exits and before joins. |
 | [`0085-guarded-return-dispatch`](0085-guarded-return-dispatch.patch) | 热点区域升级时采样链接寄存器，返回地址匹配时直接读取可更新的转译槽。 | Sample the link register at promotion and load the mutable dispatch slot directly on matching ARM64 returns. |
 | [`0086-inline-integer-loop-leaves`](0086-inline-integer-loop-leaves.patch) | 将热点循环调用的邻近短整数函数一起编译，保留链接寄存器和循环信号检查。 | Inline nearby short integer leaf functions in hot loops, retaining the link register and backedge signal checks. |
