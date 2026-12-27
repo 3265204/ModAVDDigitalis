@@ -112,6 +112,7 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0067-free-quarantine-stride`](0067-free-quarantine-stride.patch) | ARM64 应用释放内存时，按取号顺序相邻的槽位分布在不同缓存行，仍只保留 1024 块。 | Place slots for consecutive ARM64 free reservations on different cache lines while keeping the same 1024-slot quarantine. |
 | [`0074-vulkan-typed-direct-calls`](0074-vulkan-typed-direct-calls.patch) | 签名已验证的 Vulkan 空返回值调用不再要求共享包装函数，允许直接传入只读描述符集句柄数组。 | Allow typed Vulkan void calls without a shared wrapper and pass read-only descriptor set handle arrays to eligible result calls. |
 | [`0075-vulkan-short-command-dispatch`](0075-vulkan-short-command-dispatch.patch) | 已验证签名的短 Vulkan 命令通过设备或实例函数指针调用时也可直接转发。 | Forward short Vulkan commands with verified signatures directly through device and instance procedure addresses. |
+| [`0076-guarded-return-dispatch`](0076-guarded-return-dispatch.patch) | 热点区域升级时采样链接寄存器，返回地址匹配时直接读取可更新的转译槽。 | Sample the link register at promotion and load the mutable dispatch slot directly on matching ARM64 returns. |
 
 ## Vulkan 代理 / Vulkan proxy (`native_bridge_support/`)
 
