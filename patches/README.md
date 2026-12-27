@@ -56,6 +56,7 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0064-lite-bmi1-bic`](0064-lite-bmi1-bic.patch) | 宿主支持 BMI1 时，轻量翻译器可用 `ANDN` 翻译 `BIC` 和 `BICS`。 | On hosts with BMI1, the lite translator can use `ANDN` for `BIC` and `BICS`. |
 | [`0065-lite-scaled-extended-add`](0065-lite-scaled-extended-add.patch) | 轻量翻译器用 `LEA` 把部分扩展寄存器 `ADD` 的移位和加法合成一条指令。 | The lite translator uses one `LEA` for the shift and addition in eligible extended-register `ADD` instructions. |
 | [`0072-lite-register-logical`](0072-lite-register-logical.patch) | 轻量翻译器用 `TEST` 翻译寄存器 `TST`，并让逻辑运算复用移位或取反的临时寄存器。 | The lite translator emits TEST for register TST and reuses shift or inversion scratch registers for logical operations. |
+| [`0078-vector-pair-sums-and-products`](0078-vector-pair-sums-and-products.patch) | 缩短向量整数绝对值、字节成对求和与扩宽乘加的转译序列。 | Use shorter sequences for vector integer absolute value, pairwise byte sums and widening multiply-accumulate. |
 
 ## 内存访问和屏障 / Memory access and barriers
 
