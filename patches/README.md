@@ -108,6 +108,7 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0080-benchmark-stop`](0080-benchmark-stop.patch) | 修正调用基准的停止位置，在预热和正式循环后校验寄存器。 | Keep the call benchmark stop distinct from its leaf and verify the iteration counts. |
 | [`0092-single-target-blr`](0092-single-target-blr.patch) | 间接调用持续指向同一目标时，校验地址后可直接读取对应的转译缓存槽。 | Repeated single-target BLR calls can dispatch through a guarded translation cache slot. |
 | [`0093-narrow-context-loads`](0093-narrow-context-loads.patch) | 读取通用寄存器后紧接原地扩展时，按实际位宽读取并扩展。 | Fold in-place extensions into narrow reads of ARM64 general register slots after allocation. |
+| [`0094-simd-pair-sums`](0094-simd-pair-sums.patch) | 简化向量成对求和、清除高半部和窄化结果拼接。 | Simplify SIMD pairwise sums, zeroing of the high half and insertion of narrowed lanes. |
 | [`0082-short-lifetimes-and-copy-exports`](0082-short-lifetimes-and-copy-exports.patch) | 单个字内的短生存期只计算一次占用掩码，出口和只通向汇合点的块跳过复制列表导出。 | Reuse a single occupancy mask for short live ranges and skip copy exports at exits and before joins. |
 | [`0085-guarded-return-dispatch`](0085-guarded-return-dispatch.patch) | 热点区域升级时采样链接寄存器，返回地址匹配时直接读取可更新的转译槽。 | Sample the link register at promotion and load the mutable dispatch slot directly on matching ARM64 returns. |
 | [`0086-inline-integer-loop-leaves`](0086-inline-integer-loop-leaves.patch) | 将热点循环调用的邻近短整数函数一起编译，保留链接寄存器和循环信号检查。 | Inline nearby short integer leaf functions in hot loops, retaining the link register and backedge signal checks. |
