@@ -59,7 +59,6 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0078-vector-abs-and-products`](0078-vector-abs-and-products.patch) | 缩短向量整数绝对值与扩宽乘加的转译序列。 | Use shorter sequences for vector integer absolute value and widening multiply-accumulate. |
 | [`0079-fuse-byte-products`](0079-fuse-byte-products.patch) | 字节扩宽乘法后原地成对求和时，若中间乘积无人读取，可合并为一条乘加指令。 | Fuse byte widening multiplies and in-place pairwise sums when no intervening operation observes the products. |
 | [`0080-table-selectors`](0080-table-selectors.patch) | 用饱和加法和字节重排处理向量查表，减少越界判断。 | Use saturating addition and byte shuffles to reduce bounds checks in vector table lookups. |
-| [`0081-reuse-fp-lanes`](0081-reuse-fp-lanes.patch) | 浮点乘法和乘加可复用未改写的向量元素，减少重复读取和重排。 | Reuse unchanged lane broadcasts across indexed floating-point multiplies and multiply-adds. |
 
 ## 内存访问和屏障 / Memory access and barriers
 
