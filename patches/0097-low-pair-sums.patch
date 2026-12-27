@@ -1,0 +1,109 @@
+diff --git a/cpu_emulation/heavy_optimizer/arm64/frontend.cc b/cpu_emulation/heavy_optimizer/arm64/frontend.cc
+index 61689245..433c36d4 100644
+--- a/cpu_emulation/heavy_optimizer/arm64/frontend.cc
++++ b/cpu_emulation/heavy_optimizer/arm64/frontend.cc
+@@ -12520,8 +12520,8 @@ void HeavyOptimizerFrontend::AdvSimdTwoRegMiscLowering(const Decoder::AdvSimdTwo
+     // SADDLP / UADDLP / SADALP / UADALP Vd.<Ta>, Vn.<Tb> — pairwise long
+     // add / add-accumulate. Each adjacent pair of esize-wide source lanes is
+     // widened (sign/zero) to 2*esize and summed; SADALP/UADALP accumulate the
+-    // pairwise sums into the existing Vd. Split unsigned pairs with logical
+-    // shifts. Signed halfwords use PMADDWD with ones. For signed words, group
++    // pairwise sums into the existing Vd. Split unsigned pairs with masks
++    // and shifts. Signed halfwords use PMADDWD with ones. For signed words, group
+     // even and odd lanes before extending them to avoid a second unpack.
+     case Decoder::AdvSimdTwoRegMiscOpcode::kSaddlp:
+     case Decoder::AdvSimdTwoRegMiscOpcode::kUaddlp:
+@@ -12541,7 +12541,9 @@ void HeavyOptimizerFrontend::AdvSimdTwoRegMiscLowering(const Decoder::AdvSimdTwo
+           GetVRegOffset(args.rd);
+       FpRegister xn = AllocTempSimdReg();
+       FpRegister xres = AllocTempSimdReg();
+-      FpRegister xtmp = (is_signed && args.size == 1) ? AllocZeroedSimdReg() : AllocTempSimdReg();
++      // A self-compare that seeds a mask must read a defined temporary.
++      const bool needs_mask = is_signed ? args.size == 1 : (args.size != 2 || args.q);
++      FpRegister xtmp = needs_mask ? AllocZeroedSimdReg() : AllocTempSimdReg();
+       builder_.GenGetSimd<16>(xn.machine_reg(), vn_off);
+       const auto* pair_load = builder_.bb()->insn_list().back();
+       switch (args.size) {
+@@ -12554,9 +12556,10 @@ void HeavyOptimizerFrontend::AdvSimdTwoRegMiscLowering(const Decoder::AdvSimdTwo
+             GenRaw<x86_64::PsrawXRegImm>(xtmp.machine_reg(), int8_t{8});
+             GenRaw<x86_64::PaddwXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+           } else {
++            GenRaw<x86_64::PcmpeqwXRegXReg>(xtmp.machine_reg(), xtmp.machine_reg());
++            GenRaw<x86_64::PsrlwXRegImm>(xtmp.machine_reg(), int8_t{8});  // 0x00FF
+             GenRaw<x86_64::MovdqaXRegXReg>(xres.machine_reg(), xn.machine_reg());
+-            GenRaw<x86_64::PsllwXRegImm>(xres.machine_reg(), int8_t{8});
+-            GenRaw<x86_64::PsrlwXRegImm>(xres.machine_reg(), int8_t{8});
++            GenRaw<x86_64::PandXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+             GenRaw<x86_64::MovdqaXRegXReg>(xtmp.machine_reg(), xn.machine_reg());
+             GenRaw<x86_64::PsrlwXRegImm>(xtmp.machine_reg(), int8_t{8});
+             GenRaw<x86_64::PaddwXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+@@ -12570,9 +12573,10 @@ void HeavyOptimizerFrontend::AdvSimdTwoRegMiscLowering(const Decoder::AdvSimdTwo
+             GenRaw<x86_64::MovdqaXRegXReg>(xres.machine_reg(), xn.machine_reg());
+             GenRaw<x86_64::PmaddwdXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+           } else {
++            GenRaw<x86_64::PcmpeqdXRegXReg>(xtmp.machine_reg(), xtmp.machine_reg());
++            GenRaw<x86_64::PsrldXRegImm>(xtmp.machine_reg(), int8_t{16});  // 0x0000FFFF
+             GenRaw<x86_64::MovdqaXRegXReg>(xres.machine_reg(), xn.machine_reg());
+-            GenRaw<x86_64::PslldXRegImm>(xres.machine_reg(), int8_t{16});
+-            GenRaw<x86_64::PsrldXRegImm>(xres.machine_reg(), int8_t{16});
++            GenRaw<x86_64::PandXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+             GenRaw<x86_64::MovdqaXRegXReg>(xtmp.machine_reg(), xn.machine_reg());
+             GenRaw<x86_64::PsrldXRegImm>(xtmp.machine_reg(), int8_t{16});
+             GenRaw<x86_64::PadddXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+@@ -12580,16 +12584,28 @@ void HeavyOptimizerFrontend::AdvSimdTwoRegMiscLowering(const Decoder::AdvSimdTwo
+           break;
+         }
+         case 0b10: {  // word -> dword
+-          if (is_signed) {
++          if (!args.q) {
++            // Only the first pair contributes. Widen both words together,
++            // broadcast the second and discard the upper sum after accumulation.
++            if (is_signed) {
++              GenRaw<x86_64::PmovsxdqXRegXReg>(xres.machine_reg(), xn.machine_reg());
++            } else {
++              GenRaw<x86_64::PmovzxdqXRegXReg>(xres.machine_reg(), xn.machine_reg());
++            }
++            GenRaw<x86_64::PshufdXRegXRegImm>(
++                xtmp.machine_reg(), xres.machine_reg(), static_cast<int8_t>(0xee));
++            GenRaw<x86_64::PaddqXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
++          } else if (is_signed) {
+             GenRaw<x86_64::PshufdXRegXRegImm>(xres.machine_reg(), xn.machine_reg(), int8_t{0x08});
+             GenRaw<x86_64::PshufdXRegXRegImm>(xtmp.machine_reg(), xn.machine_reg(), int8_t{0x0d});
+             GenRaw<x86_64::PmovsxdqXRegXReg>(xres.machine_reg(), xres.machine_reg());
+             GenRaw<x86_64::PmovsxdqXRegXReg>(xtmp.machine_reg(), xtmp.machine_reg());
+             GenRaw<x86_64::PaddqXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+           } else {
++            GenRaw<x86_64::PcmpeqdXRegXReg>(xtmp.machine_reg(), xtmp.machine_reg());
++            GenRaw<x86_64::PsrlqXRegImm>(xtmp.machine_reg(), int8_t{32});  // lo dword mask
+             GenRaw<x86_64::MovdqaXRegXReg>(xres.machine_reg(), xn.machine_reg());
+-            GenRaw<x86_64::PsllqXRegImm>(xres.machine_reg(), int8_t{32});
+-            GenRaw<x86_64::PsrlqXRegImm>(xres.machine_reg(), int8_t{32});
++            GenRaw<x86_64::PandXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+             GenRaw<x86_64::MovdqaXRegXReg>(xtmp.machine_reg(), xn.machine_reg());
+             GenRaw<x86_64::PsrlqXRegImm>(xtmp.machine_reg(), int8_t{32});
+             GenRaw<x86_64::PaddqXRegXReg>(xres.machine_reg(), xtmp.machine_reg());
+diff --git a/cpu_emulation/heavy_optimizer/arm64/frontend_tests.cc b/cpu_emulation/heavy_optimizer/arm64/frontend_tests.cc
+index f4a3a901..24a819ab 100644
+--- a/cpu_emulation/heavy_optimizer/arm64/frontend_tests.cc
++++ b/cpu_emulation/heavy_optimizer/arm64/frontend_tests.cc
+@@ -16417,6 +16417,20 @@ TEST_F(Arm64HeavyOptimizerFrontendTest, UaddlpVec2D) {
+   EXPECT_EQ(VUpperHi64(&state_, 0), 0x0000000100000000ULL);
+ }
+ 
++TEST_F(Arm64HeavyOptimizerFrontendTest, PairwiseLowWordsIgnoreUpperPoison) {
++  static const uint32_t code[] = {AddlpVec(true, true, 2, false, 0, 1),
++                                  AddlpVec(false, false, 2, false, 1, 1)};
++  SetV128(&state_, 0, 0x0000000080000000ULL, 0x5555555555555555ULL);
++  SetV128(&state_, 1, 0xffffffff80000000ULL, 0xa5a5a5a5a5a5a5a5ULL);
++  bool ok = false;
++  RunRegion(&state_, code, ToGuestAddr(code) + sizeof(code), &ok);
++  ASSERT_TRUE(ok);
++  EXPECT_EQ(VLo64(&state_, 0), ~0ULL);
++  EXPECT_EQ(VUpperHi64(&state_, 0), 0ULL);
++  EXPECT_EQ(VLo64(&state_, 1), 0x17fffffffULL);
++  EXPECT_EQ(VUpperHi64(&state_, 1), 0ULL);
++}
++
+ TEST_F(Arm64HeavyOptimizerFrontendTest, PairwiseWordSumsWithAliasedDestination) {
+   static const uint32_t code[] = {AddlpVec(true, false, 2, true, 0, 0),
+                                   AddlpVec(false, true, 2, false, 1, 1)};
