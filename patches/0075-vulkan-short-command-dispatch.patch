@@ -56,31 +56,6 @@ index 332afa3a..0c85de30 100644
  TEST_F(HostFunctionWrapperTest, WrapNamedDirectVoidSixArguments) {
    using Fn = decltype(&CheckDirectVoidSixArguments);
    const NamedTrampolineFunc named{"CheckDirectVoidSixArguments", GetTrampolineFunc<Fn>()};
-diff --git a/proxy_loader/proxy_library_builder.cc b/proxy_loader/proxy_library_builder.cc
-index a5d8ed8e..468504fc 100644
---- a/proxy_loader/proxy_library_builder.cc
-+++ b/proxy_loader/proxy_library_builder.cc
-@@ -395,8 +395,7 @@ void ProxyLibraryBuilder::InterceptSymbol(GuestAddr guest_addr, const char* name
- #endif  // NATIVE_BRIDGE_GUEST_ARCH_ARM64
-         // endregion
- #if defined(NATIVE_BRIDGE_GUEST_ARCH_ARM64) && defined(__x86_64__)
--        // Only a real dlsym target with compile-time ABI proof, and only when
--        // multiple symbols share the original tail-jump marshaller. Any extra
-+        // Only a real dlsym target with compile-time ABI proof. Any extra
-         // or chained override has already returned via the ordinary path.
-         // Ordinary Vulkan standard-return trampolines (never custom thunks,
-         // overrides, missing symbols or non-Vulkan libraries) have a proven
-@@ -409,7 +408,9 @@ void ProxyLibraryBuilder::InterceptSymbol(GuestAddr guest_addr, const char* name
-           return;
-         }
-         if (function.thunk == nullptr && thunk != reinterpret_cast<void*>(DoBadThunk) &&
--            shared_direct_calls_[i]) {
-+            (shared_direct_calls_[i] ||
-+             (IsShortVulkanCommand(name, function.marshal_and_call.direct) &&
-+              strcmp(library_name_, "libvulkan.so") == 0))) {
-           MakeDirectVoidTrampolineCallable(
-               guest_addr, false, thunk, name, function.marshal_and_call.direct);
-           return;
 diff --git a/runtime_primitives/include/berberis/runtime_primitives/host_function_wrapper_impl.h b/runtime_primitives/include/berberis/runtime_primitives/host_function_wrapper_impl.h
 index 0e00d1d2..5ef0d4c6 100644
 --- a/runtime_primitives/include/berberis/runtime_primitives/host_function_wrapper_impl.h

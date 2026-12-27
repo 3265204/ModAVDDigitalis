@@ -55,6 +55,7 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0063-lite-ubfx-improve`](0063-lite-ubfx-improve.patch) | 宿主支持 BMI1 时，轻量翻译器可用 `BEXTR` 提取无符号位域。 | On hosts with BMI1, the lite translator can use `BEXTR` to extract unsigned bit fields. |
 | [`0064-lite-bmi1-bic`](0064-lite-bmi1-bic.patch) | 宿主支持 BMI1 时，轻量翻译器可用 `ANDN` 翻译 `BIC` 和 `BICS`。 | On hosts with BMI1, the lite translator can use `ANDN` for `BIC` and `BICS`. |
 | [`0065-lite-scaled-extended-add`](0065-lite-scaled-extended-add.patch) | 轻量翻译器用 `LEA` 把部分扩展寄存器 `ADD` 的移位和加法合成一条指令。 | The lite translator uses one `LEA` for the shift and addition in eligible extended-register `ADD` instructions. |
+| [`0072-lite-register-logical`](0072-lite-register-logical.patch) | 轻量翻译器用 `TEST` 翻译寄存器 `TST`，并让逻辑运算复用移位或取反的临时寄存器。 | The lite translator emits TEST for register TST and reuses shift or inversion scratch registers for logical operations. |
 
 ## 内存访问和屏障 / Memory access and barriers
 
@@ -91,6 +92,7 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0048-adaptive-polymorphic-blr`](0048-adaptive-polymorphic-blr.patch) | `BLR` 反复调用两个不同目标时，优化翻译器为这两个目标生成快速跳转。 | When a `BLR` repeatedly calls two distinct targets, the optimizing translator emits fast branches for both. |
 | [`0049-runtime-diagnostics`](0049-runtime-diagnostics.patch) | 用 `runtime-diagnostics` 打开 `JIT break`、客体库加载和解释器采样日志。 | The `runtime-diagnostics` flag enables `JIT break`, guest library loading and interpreter sample logs. |
 | [`0066-longer-hot-regions`](0066-longer-hot-regions.patch) | 优化翻译器翻到一段代码的末尾时，接着翻译附近跑过的跳转目标，一次多跑几条指令再换下一段。 | At the end of a piece of code, the optimizing translator goes on at nearby jump targets that have run, so more instructions run before it hands over to the next piece. |
+| [`0073-short-lifetimes-and-copy-exports`](0073-short-lifetimes-and-copy-exports.patch) | 单个字内的短生存期只计算一次占用掩码，出口和只通向汇合点的块跳过复制列表导出。 | Reuse a single occupancy mask for short live ranges and skip copy exports at exits and before joins. |
 
 ## 更换代码和系统接口 / Replaced code and system interfaces
 
@@ -108,7 +110,8 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0059-direct-libc-return-thunks`](0059-direct-libc-return-thunks.patch) | 直接调用宿主的 `memcmp`、`memchr` 和 `strlen`，按各自的返回类型写回结果。 | Calls the host `memcmp`, `memchr` and `strlen` directly and writes back each result at the correct width. |
 | [`0061-vulkan-direct-return-thunks`](0061-vulkan-direct-return-thunks.patch) | 直接调用部分返回 32 位结果的 Vulkan 函数。 | Calls selected Vulkan functions that return a 32-bit result directly. |
 | [`0067-free-quarantine-stride`](0067-free-quarantine-stride.patch) | ARM64 应用释放内存时，按取号顺序相邻的槽位分布在不同缓存行，仍只保留 1024 块。 | Place slots for consecutive ARM64 free reservations on different cache lines while keeping the same 1024-slot quarantine. |
-| [`0072-vulkan-short-command-dispatch`](0072-vulkan-short-command-dispatch.patch) | 已验证签名的短 Vulkan 命令在加载时和通过函数指针调用时均可直接转发。 | Forward short Vulkan commands with verified signatures directly through both symbol and procedure-address bindings. |
+| [`0074-vulkan-typed-direct-calls`](0074-vulkan-typed-direct-calls.patch) | 签名已验证的 Vulkan 空返回值调用不再要求共享包装函数，允许直接传入只读描述符集句柄数组。 | Allow typed Vulkan void calls without a shared wrapper and pass read-only descriptor set handle arrays to eligible result calls. |
+| [`0075-vulkan-short-command-dispatch`](0075-vulkan-short-command-dispatch.patch) | 已验证签名的短 Vulkan 命令通过设备或实例函数指针调用时也可直接转发。 | Forward short Vulkan commands with verified signatures directly through device and instance procedure addresses. |
 
 ## Vulkan 代理 / Vulkan proxy (`native_bridge_support/`)
 
