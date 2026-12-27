@@ -60,6 +60,7 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0079-fuse-byte-products`](0079-fuse-byte-products.patch) | 字节扩宽乘法后原地成对求和时，若中间乘积无人读取，可合并为一条乘加指令。 | Fuse byte widening multiplies and in-place pairwise sums when no intervening operation observes the products. |
 | [`0080-table-selectors`](0080-table-selectors.patch) | 用饱和加法和字节重排处理向量查表，减少越界判断。 | Use saturating addition and byte shuffles to reduce bounds checks in vector table lookups. |
 | [`0081-lite-fma-operands`](0081-lite-fma-operands.patch) | 轻量转译器直接读取单精度向量乘加的操作数，保留特殊值和舍入检查。 | Fold operand loads into single-precision vector FMAs and broadcasts while preserving exceptional-result checks. |
+| [`0082-share-byte-multipliers`](0082-share-byte-multipliers.patch) | 相邻字节乘法共用扩宽后的乘数，临时乘积被覆盖时可跨寄存器合并求和。 | Reuse widened byte multipliers and fuse pairwise sums into a different register when the product is overwritten. |
 
 ## 内存访问和屏障 / Memory access and barriers
 
