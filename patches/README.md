@@ -108,6 +108,7 @@ The lite translator translates quickly and is used first. The optimizing transla
 | [`0059-direct-libc-return-thunks`](0059-direct-libc-return-thunks.patch) | 直接调用宿主的 `memcmp`、`memchr` 和 `strlen`，按各自的返回类型写回结果。 | Calls the host `memcmp`, `memchr` and `strlen` directly and writes back each result at the correct width. |
 | [`0061-vulkan-direct-return-thunks`](0061-vulkan-direct-return-thunks.patch) | 直接调用部分返回 32 位结果的 Vulkan 函数。 | Calls selected Vulkan functions that return a 32-bit result directly. |
 | [`0067-free-quarantine-stride`](0067-free-quarantine-stride.patch) | ARM64 应用释放内存时，按取号顺序相邻的槽位分布在不同缓存行，仍只保留 1024 块。 | Place slots for consecutive ARM64 free reservations on different cache lines while keeping the same 1024-slot quarantine. |
+| [`0072-vulkan-short-command-dispatch`](0072-vulkan-short-command-dispatch.patch) | 已验证签名的短 Vulkan 命令在加载时和通过函数指针调用时均可直接转发。 | Forward short Vulkan commands with verified signatures directly through both symbol and procedure-address bindings. |
 
 ## Vulkan 代理 / Vulkan proxy (`native_bridge_support/`)
 
