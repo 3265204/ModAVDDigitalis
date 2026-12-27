@@ -1,5 +1,5 @@
 diff --git a/cpu_emulation/heavy_optimizer/arm64/frontend.cc b/cpu_emulation/heavy_optimizer/arm64/frontend.cc
-index 1a252bf8..b3681d5f 100644
+index 1a252bf8..92841a0d 100644
 --- a/cpu_emulation/heavy_optimizer/arm64/frontend.cc
 +++ b/cpu_emulation/heavy_optimizer/arm64/frontend.cc
 @@ -3714,6 +3714,7 @@ void HeavyOptimizerFrontend::Finalize(GuestAddr stop_pc) {
@@ -58,7 +58,7 @@ index 1a252bf8..b3681d5f 100644
 +      if (op->opcode() == kMachineOpCallImm) break;
 +      if (ir->IsCPUStateGet(op)) continue;
 +      if (ir->IsCPUStatePut(op)) {
-+        const auto disp = x86_64::AsMachineInsnX86_64(op)->disp();
++        const int32_t disp = x86_64::AsMachineInsnX86_64(op)->disp();
 +        if (disp < slot + 16 && slot < disp + 16) break;
 +        continue;
 +      }
