@@ -11,8 +11,8 @@ import subprocess
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 
-from integer import CATEGORIES, inventory, form_for
-import flagchains
+from descriptors import CATEGORIES, inventory, entries as plan_entries, OWNERS
+from integer import form_for
 
 HERE=Path(__file__).resolve().parent
 MODES=("interpret-only","lite-translate-or-interpret","two-gear")
@@ -130,11 +130,21 @@ def seeds(word,seed,stack,weekly=False):
     return blobs
 
 
+def entry_seeds(entry,meta,chunk):
+    owner=OWNERS[meta["category"]]
+    if owner.__name__=="integer":
+        return seeds(entry["word"],meta["seed"],chunk["stack"],meta["weekly"])
+    result=owner.seeds(entry,meta["seed"],chunk["stack"],meta["weekly"],chunk["symbols"],LAYOUT)
+    if not 0<len(result)<=getattr(owner,"MAX_INPUTS",MAX_CASES) or any(len(b)!=RECORD for b in result):
+        raise ValueError(f"{entry['key']}: invalid input record count or size")
+    return result
+
+
 def adr(reg,label):
     return [f"adrp {reg},{label}",f"add {reg},{reg},:lo12:{label}"]
 
 
-def source(entries,heavy_only=frozenset()):
+def source(entries,heavy_only=frozenset(),signal_receipt=False):
     # All control metadata lives in ordinary fixed objects. No tested stack
     # address is dereferenced. TPIDR_EL0 is used solely as an X30 scratch slot
     # after leaving the instruction region, then restored before service I/O.
@@ -218,6 +228,9 @@ def source(entries,heavy_only=frozenset()):
             "original_tls: .skip 8",".balign 16",f"state: .skip {RECORD}",
             f"data_arena: .skip {LAYOUT.size-start}",f"seed_buf: .skip {RECORD*MAX_CASES}",
             ".balign 4096",".skip 8192","safe_stack:",'.section .note.GNU-stack,"",%progbits']
+    if signal_receipt:
+        import sigill_protocol
+        sigill_protocol.install(out)
     return "\n".join(out)+"\n"
 
 
@@ -225,17 +238,7 @@ def build(args):
     rows=read_corpus(args.corpus)
     selected,original,pending=inventory_check(rows,args.base_list)
     args.output.mkdir(parents=True,exist_ok=True)
-    entries=[(word,word,False) for word,f in sorted(selected.items()) if f.category==args.category]
-    # Keep ordinary dependencies for all forms and add explicit flag chains
-    # with both widths, consumer conditions and all three gap styles.
-    used=set()
-    for word,_,_ in list(entries):
-        f=selected[word]
-        if f.name not in used:
-            used.add(f.name)
-            entries.append((word+"-chain",word,True))
-    entries.extend((key,word,body) for key,word,body in flagchains.chains()
-                   if selected[word].category==args.category)
+    entries=plan_entries(selected,args.category)
     tiers={}
     for line in (args.inventory/"tiers.txt").read_text().splitlines():
         word,lite,heavy=line.split()
@@ -251,16 +254,17 @@ def build(args):
     for lo in range(0,len(entries),128):
         chunk=entries[lo:lo+128]; elf=args.output/f"probe-{lo//128:03d}"
         src=elf.with_suffix(".S"); obj=elf.with_suffix(".o")
-        src.write_text(source(chunk,heavy_only))
+        src.write_text(source(chunk,heavy_only,signal_receipt=getattr(OWNERS[args.category],"observe_tiers",False)))
         subprocess.run(["as","-o",obj,src],check=True)
         subprocess.run(["ld","-static","-o",elf,obj],check=True)
         syms=subprocess.check_output(["nm","-n",elf],text=True)
-        addresses={m[2]:int(m[1],16) for m in re.finditer(r"^([0-9a-f]+)\s+\S\s+(safe_stack|probe_\d+|hot_\d+|end_\d+)$",syms,re.M)}
+        addresses={m[2]:int(m[1],16) for m in re.finditer(r"^([0-9a-f]+)\s+\S\s+(data_arena|safe_stack|probe_\d+|hot_\d+|end_\d+)$",syms,re.M)}
         asm=subprocess.check_output(["objdump","-d",elf],text=True)
         dis={int(m[1]):m[2].strip() for m in re.finditer(
               r"^\s*[0-9a-f]+ <probe_(\d+)>:\n\s*[0-9a-f]+:\s+[0-9a-f]+\s+([^\n]+)",asm,re.M)}
         if len(dis)!=len(chunk): raise ValueError(f"probe site missing: {elf}")
-        manifest["chunks"].append({"elf":elf.name,"stack":addresses["safe_stack"],"entries":[
+        manifest["chunks"].append({"elf":elf.name,"stack":addresses["safe_stack"],
+            "symbols":{"data_arena":addresses["data_arena"],"safe_stack":addresses["safe_stack"]},"entries":[
             {"key":k,"word":w,"chain":c,"pc":addresses[f"probe_{ix}"],"hot_pc":addresses.get(f"hot_{ix}",addresses[f"probe_{ix}"]),"end_pc":addresses[f"end_{ix}"],"asm":dis[ix],
              "index":ix,"form":selected[w].name,"original":w in original}
             for ix,(k,w,c) in enumerate(chunk)]})

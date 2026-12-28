@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import oracle
-import integer
+import descriptors, fp_observer
 
 
 def replace(path,old,new):
@@ -21,8 +21,9 @@ def replace(path,old,new):
 def main(top,report):
     bt=top/"frameworks/libs/binary_translation"
     corpus=bt/"cpu_emulation/decoder/arm64_test/arm64_decoder_encodings.txt"
+    fp_observer.prepare(bt)
     rows=oracle.read_corpus(corpus)
-    chosen,_=integer.inventory(rows)
+    chosen,_=descriptors.inventory(rows)
     report.mkdir(parents=True,exist_ok=True)
     # Deferred encodings deliberately remain unexecuted until their bounded
     # templates are implemented. Their exact words are independently retained.
