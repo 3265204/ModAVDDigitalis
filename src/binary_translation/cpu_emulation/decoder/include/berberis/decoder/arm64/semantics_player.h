@@ -56,6 +56,13 @@ class SemanticsPlayer {
     }
   }
 
+  // Both operands use ZR for register 31, unlike the adjacent tagged adds.
+  void UnsignedMinMaxImm(const typename Decoder::UnsignedMinMaxImmArgs& args) {
+    Register src = GetRegOrZero(args.src);
+    Register result = listener_->UnsignedMinMaxImm(args.is_64bit, args.is_min, src, args.imm);
+    SetRegOrIgnore(args.dst, result);
+  }
+
   // ADDG/SUBG (add/subtract immediate, with tags).
   // Rn/Rd = 31 mean SP (not ZR). The listener does the address + tag-nibble
   // arithmetic on the value; the player handles the SP read/write.
@@ -152,6 +159,20 @@ class SemanticsPlayer {
   void CompareAndBranch(const typename Decoder::CompareAndBranchArgs& args) {
     Register src = GetRegOrZero(args.src);
     listener_->CompareAndBranch(args.is_nonzero, args.is_64bit, src, args.offset);
+  }
+
+  void CmpBranch(const typename Decoder::CmpBranchArgs& args) {
+    Register lhs = GetRegOrZero(args.rt);
+    Register rhs = args.immediate ? listener_->GetImm(args.operand) : GetRegOrZero(args.operand);
+    if (args.width < 32) {
+      // CBB and CBH compare the low byte or halfword of both registers.
+      using C = typename Decoder::Condition;
+      using B = typename Decoder::BitfieldOpcode;
+      const auto extend = args.cond == C::kGt || args.cond == C::kGe ? B::kSbfm : B::kUbfm;
+      lhs = listener_->Bitfield(extend, false, lhs, lhs, 0, args.width - 1);
+      rhs = listener_->Bitfield(extend, false, rhs, rhs, 0, args.width - 1);
+    }
+    listener_->CmpBranch(args.cond, args.width == 64, lhs, rhs, args.offset);
   }
 
   void TestAndBranch(const typename Decoder::TestAndBranchArgs& args) {
@@ -616,6 +637,12 @@ class SemanticsPlayer {
 
   void AdvSimdSingleStruct(const typename Decoder::AdvSimdSingleStructArgs& args) {
     listener_->AdvSimdSingleStruct(args);
+  }
+
+  void Rmif(uint8_t rn, uint8_t shift, uint8_t mask) {
+    if (mask != 0) {
+      listener_->Rmif(GetRegOrZero(rn), shift, mask);
+    }
   }
 
   void AddSubWithCarry(uint8_t rd, uint8_t rn, uint8_t rm, bool is_64bit, bool is_sub, bool set_flags) {

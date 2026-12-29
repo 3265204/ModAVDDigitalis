@@ -42,6 +42,7 @@
 #include "berberis/guest_state/guest_addr.h"
 #include "berberis/guest_state/guest_state.h"
 #include "berberis/heavy_optimizer/arm64/heavy_optimize_region.h"
+#include "berberis/interpreter/arm64/interpreter.h"
 #include "berberis/lite_translator/lite_translate_region.h"
 #include "berberis/runtime_primitives/code_pool.h"
 #include "berberis/runtime_primitives/platform.h"
@@ -597,6 +598,57 @@ class Arm64HeavyOptimizerFrontendTest : public ::testing::Test {
  protected:
   ThreadState state_{};
 };
+
+TEST_F(Arm64HeavyOptimizerFrontendTest, UnsignedMinMaxImmediate) {
+  // The W forms compare only the low word and zero-extend either result.
+  struct Case {
+    uint32_t insn;
+    uint64_t input;
+    uint64_t expected;
+  };
+  static constexpr Case kCases[] = {
+      {0x11c49525, 0xffff'ffff'0000'0000, 37},  // UMAX W5, W9, #37
+      {0x11c49525, 37, 37},
+      {0x11c49525, UINT64_MAX, UINT32_MAX},
+      {0x11ce0923, 0xaaaa'aaaa'0000'007f, 127},  // UMIN W3, W9, #130
+      {0x11ce0923, 130, 130},
+      {0x11ce0923, 0x8000'0000, 130},
+      {0x91c49529, UINT64_MAX, UINT64_MAX},      // UMAX X9, X9, #37
+      {0x91ce0929, 0x8000'0000'0000'0000, 130},  // UMIN X9, X9, #130
+      {0x11c403e9, UINT64_MAX, 0},               // UMAX W9, WZR, #0
+      {0x91c7ffe9, 0, 255},                      // UMAX X9, XZR, #255
+      {0x11cfffe9, 31, 0},                       // UMIN W9, WZR, #255
+      {0x91cc013f, 99, 99},                      // UMIN XZR, X9, #0
+  };
+  for (const auto& c : kCases) {
+    const GuestAddr pc = ToGuestAddr(&c.insn);
+    for (int tier = 0; tier < 3; ++tier) {
+      SCOPED_TRACE(::testing::Message() << "tier=" << tier << " insn=" << std::hex << c.insn);
+      state_.cpu.insn_addr = pc;
+      state_.cpu.x[9] = c.input;
+      state_.cpu.sp = 0x1234'5678'9abc'def0;
+      state_.cpu.flags = CPUState::kFlagNegative | CPUState::kFlagOverflow;
+      if (tier == 0) {
+        InterpretInsn(&state_);
+      } else if (tier == 1) {
+        MachineCode mc;
+        auto [ok, stop] =
+            TryLiteTranslateRegion(pc, &mc, {.end_pc = pc + 4, .allow_dispatch = false});
+        ASSERT_TRUE(ok);
+        ASSERT_EQ(stop, pc + 4);
+        TranslationCache::GetInstance()->InvalidateGuestRange(pc, stop + 4);
+        ScopedExecRegion exec(&mc);
+        TestingRunGeneratedCode(&state_, exec.get(), stop);
+      } else {
+        ASSERT_TRUE(RunOneInstruction(&state_, pc + 4));
+      }
+      unsigned dst = c.insn & 31;
+      EXPECT_EQ(state_.cpu.x[dst == 31 ? 9 : dst], c.expected);
+      EXPECT_EQ(state_.cpu.sp, 0x1234'5678'9abc'def0u);
+      EXPECT_EQ(state_.cpu.flags, CPUState::kFlagNegative | CPUState::kFlagOverflow);
+    }
+  }
+}
 
 TEST_F(Arm64HeavyOptimizerFrontendTest, SubpDoesNotEnableOtherMteInstructions) {
   for (uint32_t insn : {0x9ac21020u, 0x9ac21420u, 0x91810820u, 0xd1820c20u}) {
@@ -1404,6 +1456,37 @@ TEST_F(Arm64HeavyOptimizerFrontendTest, AdcSbcCarryIn) {
   state_.cpu.insn_addr = ToGuestAddr(sbc);
   ASSERT_TRUE(RunOneInstruction(&state_, ToGuestAddr(sbc) + sizeof(sbc)));
   EXPECT_EQ(state_.cpu.x[0], uint64_t{69});
+}
+
+TEST_F(Arm64HeavyOptimizerFrontendTest, Rmif) {
+  struct Case {
+    uint32_t insn;
+    uint64_t src;
+    uint16_t expected;
+  };
+  constexpr uint16_t kN = CPUState::kFlagNegative;
+  constexpr uint16_t kZ = CPUState::kFlagZero;
+  constexpr uint16_t kC = CPUState::kFlagCarry;
+  constexpr uint16_t kV = CPUState::kFlagOverflow;
+  static constexpr Case kCases[] = {
+      {0xba058749, 1u << 14, kN | kC},                  // rmif x26, #11, #9
+      {0xba1f874f, 0x8000'0000'0000'0003, kZ | kC | kV},  // rmif x26, #63, #15
+      {0xba00074f, 0xffff'ffff'ffff'fff8, kN},           // rmif x26, #0, #15
+      {0xba000740, 0, kC | kV},                        // rmif x26, #0, #0
+      {0xba0007e2, 0, kV},                             // rmif xzr, #0, #2
+  };
+  for (const auto& c : kCases) {
+    const GuestAddr pc = ToGuestAddr(&c.insn);
+    state_.cpu.insn_addr = pc;
+    state_.cpu.flags = kC | kV;
+    state_.cpu.x[26] = c.src;
+    state_.cpu.x[9] = 42;
+    state_.cpu.sp = 15;
+    ASSERT_TRUE(RunOneInstruction(&state_, pc + 4));
+    EXPECT_EQ(state_.cpu.flags, c.expected);
+    EXPECT_EQ(state_.cpu.x[9], 42u);
+    EXPECT_EQ(state_.cpu.x[26], c.src);
+  }
 }
 
 // ADCS carry-out on a saturated addend (the RSA/TLS bignum case) — the naive
@@ -3086,6 +3169,35 @@ TEST_F(Arm64HeavyOptimizerFrontendTest, BranchCondDelayRequiresSameBlockAndNoFla
   check({CbzX(4, 8), cmp, add, madd, bne}, 1);   // Entry after the compare.
   check({cmp, add, LdrXuoff(3, 1, 0), bne}, 1);  // Recovery needs NZCV.
   check({cmp, add, CselX(2, 3, 4, kCondEQ), madd, bne}, 2);
+}
+
+TEST_F(Arm64HeavyOptimizerFrontendTest, CmpBranchWidthAndFlags) {
+  struct Case {
+    uint32_t word;
+    uint64_t x0;
+    uint64_t x1;
+    bool taken;
+  };
+  const Case cases[] = {
+      {0x74018040, 0x7f, 0xff, true},        // CBBGT W0, W1, +8
+      {0x7441c040, 0x10000, 1, false},       // CBHHI W0, W1, +8
+      {0x74c10040, 1ull << 32, 0, true},     // CBEQ W0, W1, +8
+      {0xf4c10040, 1ull << 32, 0, false},    // CBEQ X0, X1, +8
+      {0x753f8040, 62, 0, true},             // CBLT W0, #63, +8
+      {0xf57f8040, ~0ull, 0, false},         // CBLO X0, #63, +8
+  };
+  for (const auto& c : cases) {
+    const uint32_t code[] = {c.word, MovzX(2, 1), MovzX(3, 1)};
+    const GuestAddr end = ToGuestAddr(code) + sizeof(code);
+    state_.cpu.x[0] = c.x0;
+    state_.cpu.x[1] = c.x1;
+    state_.cpu.x[2] = state_.cpu.x[3] = 0;
+    state_.cpu.flags = CPUState::kFlagCarry | CPUState::kFlagOverflow;
+    ASSERT_EQ(RunRegion(&state_, code, end), end);
+    EXPECT_EQ(state_.cpu.x[2], c.taken ? 0u : 1u);
+    EXPECT_EQ(state_.cpu.x[3], 1u);
+    EXPECT_EQ(state_.cpu.flags, CPUState::kFlagCarry | CPUState::kFlagOverflow);
+  }
 }
 
 // CBZ taken: X0 == 0 -> branch over code[2].

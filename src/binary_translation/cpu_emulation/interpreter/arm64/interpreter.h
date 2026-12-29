@@ -118,6 +118,11 @@ class Interpreter {
     return result;
   }
 
+  Register UnsignedMinMaxImm(bool is_64bit, bool is_min, Register src, uint8_t imm) {
+    const uint64_t value = is_64bit ? src : static_cast<uint32_t>(src);
+    return (is_min ? value < imm : value > imm) ? value : imm;
+  }
+
   // Top-byte-ignore. ARM64 ignores bits [63:56] of an address on access, and
   // Android's allocator uses them: Scudo tags heap pointers (e.g. `orr xN, xM,
   // #0x200000000000000`) and dereferences the tagged value directly. x86_64
@@ -351,6 +356,29 @@ class Interpreter {
     uint64_t val = is_64bit ? src : (src & 0xFFFFFFFFULL);
     bool take_branch = is_nonzero ? (val != 0) : (val == 0);
     if (take_branch) {
+      Branch(offset);
+    }
+  }
+
+  void CmpBranch(Decoder::Condition cond, bool is_64bit, Register lhs, Register rhs, int32_t offset) {
+    CHECK(!exception_raised_);
+    // Compare directly, without setting guest NZCV.
+    auto compare = [cond]<typename T>(T x, T y) {
+      using S = std::make_signed_t<T>;
+      using C = Decoder::Condition;
+      switch (cond) {
+        case C::kEq: return x == y;
+        case C::kNe: return x != y;
+        case C::kGt: return static_cast<S>(x) > static_cast<S>(y);
+        case C::kGe: return static_cast<S>(x) >= static_cast<S>(y);
+        case C::kLt: return static_cast<S>(x) < static_cast<S>(y);
+        case C::kHi: return x > y;
+        case C::kCs: return x >= y;
+        case C::kCc: return x < y;
+        default: CHECK(false); return false;
+      }
+    };
+    if (is_64bit ? compare(lhs, rhs) : compare(uint32_t(lhs), uint32_t(rhs))) {
       Branch(offset);
     }
   }
@@ -1804,6 +1832,12 @@ class Interpreter {
     }
 
     return result;
+  }
+
+  void Rmif(Register src, uint8_t shift, uint8_t mask) {
+    const uint64_t old = Mrs(Decoder::SystemReg::kNzcv);
+    const uint64_t selected = uint64_t{mask} << 28;
+    Msr(Decoder::SystemReg::kNzcv, (old & ~selected) | ((std::rotr(src, shift) << 28) & selected));
   }
 
   Register AddSubWithCarry(Register src1, Register src2, bool is_64bit, bool is_sub, bool set_flags) {

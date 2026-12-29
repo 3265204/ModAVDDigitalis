@@ -250,6 +250,13 @@ class Recorder {
 
   // --- integer / branch / system / fp (name, plus a few field-checked) ---
   void AddSubImm(const Decoder::AddSubImmArgs&) { name = "AddSubImm"; }
+  void UnsignedMinMaxImm(const Decoder::UnsignedMinMaxImmArgs& a) {
+    name = a.is_min ? "UminImm" : "UmaxImm";
+    rd = a.dst;
+    rn = a.src;
+    offset = a.imm;
+    is_64bit_target = a.is_64bit;
+  }
   void AddSubImmTags(const Decoder::AddSubImmTagsArgs&) { name = "AddSubImmTags"; }
   void LogicalImm(const Decoder::LogicalImmArgs&) { name = "LogicalImm"; }
   void MoveWide(const Decoder::MoveWideArgs&) { name = "MoveWide"; }
@@ -264,6 +271,7 @@ class Recorder {
   void BranchCond(const Decoder::BranchCondArgs&) { name = "BranchCond"; }
   void BranchReg(const Decoder::BranchRegArgs&) { name = "BranchReg"; }
   void CompareAndBranch(const Decoder::CompareAndBranchArgs&) { name = "CompareAndBranch"; }
+  void CmpBranch(const Decoder::CmpBranchArgs&) { name = "CmpBranch"; }
   void TestAndBranch(const Decoder::TestAndBranchArgs&) { name = "TestAndBranch"; }
   void Svc(const Decoder::SvcArgs&) { name = "Svc"; }
   void Brk(uint16_t) { name = "Brk"; }
@@ -281,6 +289,7 @@ class Recorder {
   void LogicalShiftedReg(const Decoder::LogicalShiftedRegArgs&) { name = "LogicalShiftedReg"; }
   void AddSubShiftedReg(const Decoder::AddSubShiftedRegArgs&) { name = "AddSubShiftedReg"; }
   void AddSubExtendedReg(const Decoder::AddSubExtendedRegArgs&) { name = "AddSubExtendedReg"; }
+  void Rmif(uint8_t, uint8_t, uint8_t) { name = "Rmif"; }
   void AddSubWithCarry(uint8_t, uint8_t, uint8_t, bool, bool, bool) { name = "AddSubWithCarry"; }
   void ConditionalSelect(const Decoder::ConditionalSelectArgs&) { name = "ConditionalSelect"; }
   void ConditionalCompare(const Decoder::ConditionalCompareArgs&) { name = "ConditionalCompare"; }
@@ -336,11 +345,50 @@ Recorder Decode(uint32_t enc) {
   return rec;
 }
 
+TEST(Arm64DecoderTest, CompareBranchEncodings) {
+  EXPECT_STREQ(Decode(0x34000040).name, "CompareAndBranch");  // CBZ
+  EXPECT_STREQ(Decode(0xb5000040).name, "CompareAndBranch");  // CBNZ
+  EXPECT_STREQ(Decode(0x36000040).name, "TestAndBranch");     // TBZ
+  EXPECT_STREQ(Decode(0xb7000040).name, "TestAndBranch");     // TBNZ
+  for (uint32_t word : {0x74010040u, 0x74018040u, 0x7401c040u, 0xf4010040u,
+                        0x751f8040u, 0xf51f8040u}) {
+    EXPECT_STREQ(Decode(word).name, "CmpBranch");
+  }
+  for (uint32_t word : {0x74810040u, 0x75a00040u, 0x74014040u, 0xf4018040u,
+                        0xf401c040u, 0x75004040u}) {
+    EXPECT_STREQ(Decode(word).name, "Undefined");
+  }
+}
+
 TEST(Arm64DecoderTest, ExceptionGeneration) {
   EXPECT_STREQ(Decode(0xd4200020).name, "Brk");
   EXPECT_STREQ(Decode(0xd4400000).name, "Hlt");
   EXPECT_STREQ(Decode(0xd4200004).name, "Undefined");
   EXPECT_STREQ(Decode(0xd4000005).name, "Undefined");
+}
+
+TEST(Arm64DecoderTest, UnsignedMinMaxImmediateAndTaggedAddSubtract) {
+  const auto max = Decode(0x11c49525);  // UMAX W5, W9, #37
+  EXPECT_STREQ(max.name, "UmaxImm");
+  EXPECT_FALSE(max.is_64bit_target);
+  EXPECT_EQ(max.rd, 5);
+  EXPECT_EQ(max.rn, 9);
+  EXPECT_EQ(max.offset, 37);
+  const auto min = Decode(0x91ce0923);  // UMIN X3, X9, #130
+  EXPECT_STREQ(min.name, "UminImm");
+  EXPECT_TRUE(min.is_64bit_target);
+  EXPECT_EQ(min.offset, 130);
+  EXPECT_STREQ(Decode(0x91841525).name, "AddSubImmTags");  // ADDG X5, X9, #64, #5
+  EXPECT_STREQ(Decode(0xd18e0923).name, "AddSubImmTags");  // SUBG X3, X9, #224, #2
+  for (uint32_t bits : {0u, 0x4000u, 0x8000u, 0xc000u}) {
+    EXPECT_STREQ(Decode(0x91800e90u | bits).name, "AddSubImmTags");
+    EXPECT_STREQ(Decode(0xd1800e90u | bits).name, "AddSubImmTags");
+  }
+  // Reserved fields and unsupported signed forms must not become tagged adds.
+  for (uint32_t word : {0x11800000u, 0xb1800000u, 0x31c40000u, 0x51c40000u,
+                        0x11d40000u, 0x11e40000u, 0x11c3fd25u, 0x11cbf923u}) {
+    EXPECT_STREQ(Decode(word).name, "Undefined") << std::hex << word;
+  }
 }
 
 TEST(Arm64DecoderTest, ClearExclusive) {
@@ -880,6 +928,14 @@ TEST(Arm64DecoderTest, SimdLoadStore_Bit21Split) {
 // == 0b0000 unconditionally to Undefined(); these are the reserved-space
 // encodings (UDF and friends) that must never be mistaken for a real op.
 // ============================================================================
+TEST(Arm64DecoderTest, RotateMaskIntoFlags) {
+  EXPECT_STREQ(Decode(0xba058749).name, "Rmif");  // rmif x26, #11, #9
+  EXPECT_STREQ(Decode(0xba1f87ef).name, "Rmif");  // rmif xzr, #63, #15
+  EXPECT_STREQ(Decode(0xba050349).name, "AddSubWithCarry");  // adcs x9, x26, x5
+  EXPECT_STREQ(Decode(0xba058759).name, "Undefined");  // bit 4 set
+  EXPECT_STREQ(Decode(0x3a058749).name, "Undefined");  // sf clear
+}
+
 TEST(Arm64DecoderTest, ReservedUndefined) {
   struct Row {
     uint32_t enc;

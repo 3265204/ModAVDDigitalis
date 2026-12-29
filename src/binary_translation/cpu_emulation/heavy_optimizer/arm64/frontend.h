@@ -280,6 +280,7 @@ class HeavyOptimizerFrontend {
     SetReg(dst, value);
   }
 
+  Register UnsignedMinMaxImm(bool is_64bit, bool is_min, Register src, uint8_t imm);
   Register AddSubImmTags(bool is_sub, Register src, uint8_t uimm6, uint8_t uimm4);
 
   Register LogicalImm(Decoder::LogicalImmOpcode opcode, bool is_64bit, Register src, uint64_t imm);
@@ -328,6 +329,8 @@ class HeavyOptimizerFrontend {
 
   // CBZ (is_nonzero=false) / CBNZ (is_nonzero=true).
   void CompareAndBranch(bool is_nonzero, bool is_64bit, Register src, int32_t offset);
+
+  void CmpBranch(Decoder::Condition cond, bool is_64bit, Register lhs, Register rhs, int32_t offset);
 
   // TBZ (is_nonzero=false) / TBNZ (is_nonzero=true).
   void TestAndBranch(bool is_nonzero, Register src, uint8_t bit, int32_t offset);
@@ -467,6 +470,7 @@ class HeavyOptimizerFrontend {
                         Register src2,
                         Register src3);
 
+  void Rmif(Register src, uint8_t shift, uint8_t mask);
   Register AddSubWithCarry(Register src1, Register src2, bool is_64bit, bool is_sub, bool set_flags);
 
   Register DataProc1Src(Register src, uint8_t opcode2, bool is_64bit);
@@ -1189,6 +1193,8 @@ class HeavyOptimizerFrontend {
 
   // Emit a conditional branch to then_bb when `cond` is met, else_bb otherwise,
   // by testing the NZCV word directly (no 0/1 predicate is built).
+  void BranchOnHostFlags(x86_64::Assembler::Condition cond, Register flags, int32_t offset);
+
   void EmitCondBranch(Decoder::Condition cond,
                       MachineBasicBlock* then_bb,
                       MachineBasicBlock* else_bb);
