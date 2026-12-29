@@ -91,7 +91,7 @@ jobs:
             files=$(git diff --name-only "$BASE...HEAD")
             echo "$files"
             if [[ "$EVENT" == pull_request ]] && grep -qE '^tests/host/' <<< "$files"; then stress=true; fi
-            grep -qE '^(tests/|patches/|upstream\.json$|SHA256SUMS$|scripts/component\.py$|\.github/)' <<< "$files" || build=false
+            grep -qE '^(tests/|src/|upstream\.json$|component-files\.txt$|scripts/component\.py$|\.github/)' <<< "$files" || build=false
           fi
           echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "signal_stress=$stress" >> "$GITHUB_OUTPUT"
@@ -777,7 +777,7 @@ jobs:
   android-summary:
     name: Android coverage (${{ matrix.image }})
     needs: [component, android-smoke, android-forwarding]
-    if: always() && needs.component.result != 'skipped'
+    if: always() && needs.component.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions: {contents: read}
