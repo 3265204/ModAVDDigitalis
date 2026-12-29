@@ -16,6 +16,9 @@ inputs:
   read-clang-cache:
     description: Read the fixed Clang cache from the approved manual host-runner workflow only
     default: 'false'
+  android-c9-group:
+    description: Optional isolated ordinary C9 test group (jni, egl0, egl1, vulkan)
+    default: ''
 runs:
   using: composite
   steps:
@@ -45,7 +48,7 @@ runs:
       run: |
         set -euo pipefail
         git init -q "$RUNNER_TEMP/packaging"
-        git -C "$RUNNER_TEMP/packaging" fetch -q --depth 1 "$URL" "$COMMIT"
+        bash .github/retry-download.sh git -C "$RUNNER_TEMP/packaging" fetch -q --depth 1 "$URL" "$COMMIT"
         git -C "$RUNNER_TEMP/packaging" checkout -q --detach "$COMMIT"
         test "$(git -C "$RUNNER_TEMP/packaging" rev-parse HEAD)" = "$COMMIT"
     - name: Free disk space and install tools
@@ -53,8 +56,8 @@ runs:
       run: |
         set -euo pipefail
         "$RUNNER_TEMP/packaging/scripts/free-runner-disk.sh" modavd-digitalis
-        sudo apt-get update -qq
-        sudo apt-get install -y -qq --no-install-recommends binutils e2fsprogs erofs-utils jq
+        bash .github/retry-download.sh sudo apt-get update -qq
+        bash .github/retry-download.sh sudo apt-get install -y -qq --no-install-recommends binutils e2fsprogs erofs-utils jq
     # Only the measured upstream pin is cacheable. A new
     # packaging/Android pin uses the original download path until remeasured.
     - name: Restore verified fixed Clang input
@@ -76,6 +79,8 @@ runs:
     - name: Fetch the AOSP libraries and sources
       shell: bash
       env:
+        # The server sends almost nothing while it prepares a large repository.
+        GIT_HTTP_LOW_SPEED_TIME: '600'
         ANDROID_BRANCH: ${{ steps.pins.outputs.android }}
         TRANSLATOR: ${{ steps.pins.outputs.translator }}
         CLANG_CACHE_HIT: ${{ steps.clang-cache.outputs.cache-hit == 'true' || steps.host-clang-cache.outputs.cache-hit == 'true' }}
