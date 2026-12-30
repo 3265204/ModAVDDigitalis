@@ -1,0 +1,5502 @@
+{
+  "profile": "ARM64 CPU v1",
+  "protocol": "f5c00a35cbce29c824458d39fab2da96907834a059c3797df75c412b965f63cd",
+  "env": {
+    "date": "2026-12-30T00:16:15+08:00",
+    "python": "3.14.10",
+    "logical_cpu": 32,
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "ram": 30.25,
+    "os": "Arch Linux 7.3.8-arch1-1",
+    "affinity": "8,9,10,11,12,13,14,15,24,25,26,27,28,29,30,31",
+    "power": "amd-pstate-epp / powersave / balance_performance",
+    "l3": [
+      "8-15,24-31"
+    ],
+    "microcode": "0xb40403b",
+    "manager": "0.61.2",
+    "cli_sha256": "0e268e266b5c7127d93b506483e6ab32c2712ad4b1b8c6e1988b115139a9fb08",
+    "emulator": "37.1.11",
+    "sdk": "37.3.10",
+    "tools": "37.0.3",
+    "image": "7",
+    "engine_sha256": "db0ad1fbd636ac1651d963a629598415fda3e2c5c36119b329341a425de97177",
+    "image_sha256": "11efb3b1510ec16445a41366d539541ac830c14ba3e7f7d44926370e3c02ec62",
+    "next_build": "17204250",
+    "l3_mib": [
+      32.0
+    ],
+    "gpu": [
+      "NVIDIA GeForce RTX 2080 Ti, 620.85.02"
+    ],
+    "hypervisor": "KVM"
+  },
+  "guest": {
+    "features": [
+      "3dnowprefetch",
+      "abm",
+      "adx",
+      "aes",
+      "apic",
+      "arat",
+      "avx",
+      "avx2",
+      "avx512_bf16",
+      "avx512_bitalg",
+      "avx512_vbmi2",
+      "avx512_vnni",
+      "avx512_vp2intersect",
+      "avx512_vpopcntdq",
+      "avx512bw",
+      "avx512cd",
+      "avx512dq",
+      "avx512f",
+      "avx512ifma",
+      "avx512vbmi",
+      "avx512vl",
+      "avx_vnni",
+      "bmi1",
+      "bmi2",
+      "clflush",
+      "clflushopt",
+      "clwb",
+      "clzero",
+      "cmov",
+      "cmp_legacy",
+      "cpuid",
+      "cr8_legacy",
+      "cx16",
+      "cx8",
+      "de",
+      "erms",
+      "extd_apicid",
+      "f16c",
+      "flush_l1d",
+      "flushbyasid",
+      "fma",
+      "fpu",
+      "fsgsbase",
+      "fsrm",
+      "fxsr",
+      "fxsr_opt",
+      "gfni",
+      "ht",
+      "hypervisor",
+      "ibpb",
+      "ibrs",
+      "ibrs_enhanced",
+      "invpcid",
+      "lahf_lm",
+      "lbrv",
+      "lm",
+      "mca",
+      "mce",
+      "misalignsse",
+      "mmx",
+      "mmxext",
+      "movbe",
+      "movdir64b",
+      "movdiri",
+      "msr",
+      "mtrr",
+      "nopl",
+      "npt",
+      "nrip_save",
+      "nx",
+      "ospke",
+      "osvw",
+      "overflow_recov",
+      "pae",
+      "pat",
+      "pausefilter",
+      "pclmulqdq",
+      "pdpe1gb",
+      "perfctr_core",
+      "perfmon_v2",
+      "pfthreshold",
+      "pge",
+      "pku",
+      "pni",
+      "popcnt",
+      "pse",
+      "pse36",
+      "rdpid",
+      "rdrand",
+      "rdseed",
+      "rdtscp",
+      "rep_good",
+      "sep",
+      "sha_ni",
+      "smap",
+      "smep",
+      "ssbd",
+      "sse",
+      "sse2",
+      "sse4_1",
+      "sse4_2",
+      "sse4a",
+      "ssse3",
+      "stibp",
+      "succor",
+      "svm",
+      "syscall",
+      "tsc",
+      "tsc_adjust",
+      "tsc_deadline_timer",
+      "tsc_known_freq",
+      "tsc_scale",
+      "umip",
+      "v_vmsave_vmload",
+      "vaes",
+      "vgif",
+      "vmcb_clean",
+      "vme",
+      "vmmcall",
+      "vnmi",
+      "vpclmulqdq",
+      "wbnoinvd",
+      "x2apic",
+      "xgetbv1",
+      "xsave",
+      "xsavec",
+      "xsaveerptr",
+      "xsaveopt",
+      "xsaves",
+      "xtopology"
+    ],
+    "build": "16418371",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A2/16418371:user/release-keys",
+    "size": "Physical size: 1280x720",
+    "density": "Physical density: 240",
+    "kernel": "6.12.81-android16-6-g4f69fc7b210c-ab16167562",
+    "flags": "",
+    "ro_flags": "accurate-sigsegv",
+    "online": "0-3",
+    "config": {
+      "hw.cpu.ncore": "4",
+      "hw.ramSize": "4096",
+      "hw.lcd.width": "1280",
+      "hw.lcd.height": "720",
+      "hw.lcd.density": "240",
+      "hw.lcd.vsync": "60",
+      "hw.gpu.mode": "host"
+    },
+    "pixel": "backend avx2"
+  },
+  "components": {
+    "google": {
+      "name": "Google 官转",
+      "tag": "google"
+    },
+    "upstream": {
+      "tag": "android17-2026-11-23-5d66dd11",
+      "archive": "digitalis-prebuilts-android17-2026-11-23-5d66dd11.tar.gz",
+      "sha256": "682125b347789f65559669d3cfccb6ce84b59900c9923b89d3c092a19b8e7725",
+      "manifest": "90a0af3fa5e03e00362580198c0cf7226870400f4fb4d30512c1a7d89c160964",
+      "bridge": "3dfb8003db662e8ba45d47d827ea6bc0856f254d0ce000707ebf5255a16dc23f",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "5d66dd11e23f7822c13ef7f8f50b64d01bdcaf5d",
+      "version": "",
+      "name": "上游发布 5d66dd11"
+    },
+    "pinned": {
+      "tag": "pinned",
+      "sha256": "fa5cbf0431be64f785cca5323067ba7c2e1019e56b4c40c328b51842e7f7950e",
+      "manifest": "bbb82392766bdfdd9e1dd62ac54f8d991b04155815384e5d92af769e8bbfbc1e",
+      "bridge": "8be76ef7e9f14831c7838bd24f4f6e3fdd7ac72efb5599513c27327370360fa5",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "",
+      "name": "上游同源 29380704"
+    },
+    "v1.0.0": {
+      "tag": "v1.0.0",
+      "archive": "modavd-digitalis-1.0.0.zip",
+      "sha256": "05a4db398bf3f421af607431aa13aba958e03454ea8219822f9676dee3b9f39c",
+      "manifest": "39caef3285e822be6681b736c2ad24470e4b8516ba85f14e48a82364254f344c",
+      "bridge": "f0a1becd0adf55e77c953f385199c34bd176442ccbdb4548e3506940570275c7",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "",
+      "name": "v1.0.0"
+    },
+    "v1.0.1": {
+      "tag": "v1.0.1",
+      "archive": "modavd-digitalis-1.0.1.zip",
+      "sha256": "3f92daea0f5fa9f018c6db4e2e780cbb94b777a9712b3a8c131d33743cfa8966",
+      "manifest": "ed9785151f248905ae7f5fe8e169f4f489e144ff30cb92f809340cbdb168ce2f",
+      "bridge": "47a292f145d3ab435a1033f1f23ae66ca200eed38781978f81d94138d599fd0a",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "",
+      "name": "v1.0.1"
+    },
+    "v1.0.2": {
+      "tag": "v1.0.2",
+      "archive": "modavd-digitalis-1.0.2.zip",
+      "sha256": "22fc880bde62d0d65abc367a1e863a760a25b87afe6e8e273fcd75e6c1a24ed1",
+      "manifest": "e2cea45087198144b8b0d3bdd60a2c29dbb7dc4f7729ac72a2c35320daa72fc4",
+      "bridge": "fe54536b5401654f4abb2ad779c67774794be45d8b222b6a461d9920a543c001",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "",
+      "name": "v1.0.2"
+    },
+    "v1.1.0": {
+      "tag": "v1.1.0",
+      "archive": "modavd-digitalis-1.1.0.zip",
+      "sha256": "34545b71b6511280280e4b10a873ae24ab19664906b95d8d9b1b88b89f62145f",
+      "manifest": "454f27b7eb42aac7f044e9f9f42a80c00867497ec7a5d0fc8d6f191626427523",
+      "bridge": "8e057e2f7babe22cc95b258b5b72075b796334406117e323d7a4946af648207c",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "",
+      "name": "v1.1.0"
+    },
+    "v1.2.0": {
+      "tag": "v1.2.0",
+      "archive": "modavd-digitalis-1.2.0.zip",
+      "sha256": "f3d73c0480e2dff75209399c0a5d11569125ae48fb58ae5f3e498711e4d413e3",
+      "manifest": "f62cf5e99a17ca863bf2cda34b0a157b23938efa4154f0d595549b23f8809dcd",
+      "bridge": "37202732aca2ce5599c52e2e4cc1d2aa7f19682b5159196712585f0b16605ad1",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "",
+      "name": "v1.2.0"
+    },
+    "v1.2.2": {
+      "tag": "v1.2.2",
+      "archive": "modavd-digitalis-1.2.2.zip",
+      "sha256": "9452b422eef2c913ce774d8f34e7eabf2eae640b27b60c453ac25620d4523d4d",
+      "manifest": "f62cf5e99a17ca863bf2cda34b0a157b23938efa4154f0d595549b23f8809dcd",
+      "bridge": "37202732aca2ce5599c52e2e4cc1d2aa7f19682b5159196712585f0b16605ad1",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "1.2.2",
+      "name": "v1.2.2"
+    },
+    "v1.2.3": {
+      "tag": "v1.2.3",
+      "archive": "modavd-digitalis-1.2.3.zip",
+      "sha256": "8777d4fdee2c497efea1946c4a9959c506af9c2891ced1733c949fe3a4c2d34e",
+      "manifest": "5bd803e4dadeefb7fdaa132f0e3e3f44aea0db7d9ff2b489e40a9f5fd0d257dd",
+      "bridge": "3133acaeb044e39a974f10f0fde68fb6298e7dd976f93e73dab7b5e76a1c88cd",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "1.2.3",
+      "name": "v1.2.3"
+    },
+    "v1.2.4": {
+      "tag": "v1.2.4",
+      "archive": "modavd-digitalis-1.2.4.zip",
+      "sha256": "9552396b7d4808f0415fcec0b29e422fd543879c59fe546996fd03c9813ff210",
+      "manifest": "84033bce17fbe69c5304fb59ef0fafde82cd3e731c7adf28ee2d94dc1ae9a797",
+      "bridge": "1b2954856d85f0e93eef6c4360c04346272926eb97c9cdc317ab1af582470b9f",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "1.2.4",
+      "name": "v1.2.4"
+    },
+    "v1.2.5": {
+      "tag": "v1.2.5",
+      "archive": "modavd-digitalis-1.2.5.zip",
+      "sha256": "dc72802931f1f8fc5109034f3362661890774ebe672d5e1f4d83f9c48ed342cd",
+      "manifest": "b083b46670c7671253fb2b1b54881977a534f69ab054910e2eb5e8171e91c8bf",
+      "bridge": "0369364226738901de94a707a01bd395c945bcf80a602e14f209d11bc497ba00",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "files": 74,
+      "commit": "293807044be2ea9d714d6dd3a14dde50cddaf584",
+      "version": "1.2.5",
+      "name": "v1.2.5"
+    }
+  },
+  "order": [
+    [
+      "google",
+      "v1.2.5",
+      "upstream",
+      "v1.2.4",
+      "pinned",
+      "v1.2.3",
+      "v1.0.0",
+      "v1.2.2",
+      "v1.0.1",
+      "v1.2.0",
+      "v1.0.2",
+      "v1.1.0"
+    ],
+    [
+      "v1.1.0",
+      "v1.0.2",
+      "v1.2.0",
+      "v1.0.1",
+      "v1.2.2",
+      "v1.0.0",
+      "v1.2.3",
+      "pinned",
+      "v1.2.4",
+      "upstream",
+      "v1.2.5",
+      "google"
+    ],
+    [
+      "v1.0.0",
+      "v1.2.2",
+      "v1.0.1",
+      "v1.2.0",
+      "v1.0.2",
+      "v1.1.0",
+      "google",
+      "v1.2.5",
+      "upstream",
+      "v1.2.4",
+      "pinned",
+      "v1.2.3"
+    ]
+  ],
+  "tests": {
+    "physics": "弹跳碰撞",
+    "skin": "双骨骼蒙皮",
+    "cull": "视锥剔除",
+    "intloop": "整数循环",
+    "fp32": "FP32 光照",
+    "fma": "FMA 光照",
+    "hdr": "HDR 像素转换",
+    "alpha": "Alpha 遮罩",
+    "rgb565": "RGB565 展开",
+    "deflate": "zlib 压缩",
+    "inflate": "zlib 解压",
+    "fnmatch": "文件名匹配",
+    "varint": "变长整数解码",
+    "bfs": "网格寻路",
+    "reverse": "链表反转",
+    "find": "链表查找",
+    "sort": "链表归并排序",
+    "transition": "状态转移",
+    "state": "状态机校验"
+  },
+  "rows": [
+    {
+      "id": "google",
+      "name": "Google 官转",
+      "speed": 100.0,
+      "eff": 41.33322990814293,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 100.0,
+        "skin": 100.0,
+        "cull": 100.0,
+        "intloop": 100.0,
+        "fp32": 100.0,
+        "fma": 100.0,
+        "hdr": 100.0,
+        "alpha": 100.0,
+        "rgb565": 100.0,
+        "deflate": 100.0,
+        "inflate": 100.0,
+        "fnmatch": 100.0,
+        "varint": 100.0,
+        "bfs": 100.0,
+        "reverse": 100.0,
+        "find": 100.0,
+        "sort": 100.0,
+        "transition": 100.0,
+        "state": 100.0
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 966664.25,
+        "skin": 1520101.5,
+        "cull": 1516439.25,
+        "intloop": 1764923.5,
+        "fp32": 328893.75,
+        "fma": 354089.0,
+        "hdr": 1895075.75,
+        "alpha": 688205.25,
+        "rgb565": 621300.5,
+        "deflate": 5235310.25,
+        "inflate": 1647948.75,
+        "fnmatch": 4654580.25,
+        "varint": 2611507.75,
+        "bfs": 1051307.0,
+        "reverse": 723362.25,
+        "find": 919299.0,
+        "sort": 896781.5,
+        "transition": 2107485.0,
+        "state": 2771847.0
+      },
+      "paired_ns": {
+        "physics": 185567.0,
+        "skin": 529120.75,
+        "cull": 874424.0,
+        "intloop": 2101714.5,
+        "fp32": 164502.25,
+        "fma": 114644.5,
+        "hdr": 187379.25,
+        "alpha": 85217.0,
+        "rgb565": 109057.0,
+        "deflate": 3720181.0,
+        "inflate": 998528.5,
+        "fnmatch": 898024.25,
+        "varint": 2299304.25,
+        "bfs": 780671.75,
+        "reverse": 714587.5,
+        "find": 417325.75,
+        "sort": 358775.75,
+        "transition": 1175378.25,
+        "state": 1636948.5
+      },
+      "per_boot": [
+        {
+          "physics": 969159.0,
+          "skin": 1528812.0,
+          "cull": 1517659.75,
+          "intloop": 1789381.0,
+          "fp32": 331723.5,
+          "fma": 358843.5,
+          "hdr": 1913790.0,
+          "alpha": 691902.0,
+          "rgb565": 623002.75,
+          "deflate": 5276608.0,
+          "inflate": 1661893.75,
+          "fnmatch": 4680973.0,
+          "varint": 2653627.5,
+          "bfs": 1067094.0,
+          "reverse": 725047.0,
+          "find": 924976.5,
+          "sort": 897648.75,
+          "transition": 2118879.75,
+          "state": 2799934.75
+        },
+        {
+          "physics": 963449.25,
+          "skin": 1514874.5,
+          "cull": 1508316.75,
+          "intloop": 1763746.25,
+          "fp32": 328893.75,
+          "fma": 353591.5,
+          "hdr": 1887535.25,
+          "alpha": 685347.75,
+          "rgb565": 619403.0,
+          "deflate": 5214267.75,
+          "inflate": 1644778.25,
+          "fnmatch": 4642305.5,
+          "varint": 2611507.75,
+          "bfs": 1048854.25,
+          "reverse": 722277.25,
+          "find": 919124.0,
+          "sort": 896781.5,
+          "transition": 2112247.25,
+          "state": 2765997.25
+        },
+        {
+          "physics": 966241.25,
+          "skin": 1514687.0,
+          "cull": 1518926.75,
+          "intloop": 1759556.0,
+          "fp32": 327526.0,
+          "fma": 353139.0,
+          "hdr": 1892985.5,
+          "alpha": 687177.5,
+          "rgb565": 621310.0,
+          "deflate": 5215908.0,
+          "inflate": 1644106.5,
+          "fnmatch": 4634040.25,
+          "varint": 2592012.75,
+          "bfs": 1046864.25,
+          "reverse": 720599.75,
+          "find": 916069.0,
+          "sort": 893274.25,
+          "transition": 2099414.75,
+          "state": 2754689.75
+        }
+      ],
+      "runs": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "native_speed": 100.0,
+      "core": 33947.212085,
+      "core_runs": [
+        33647.375505,
+        34007.821799,
+        33947.212085
+      ],
+      "core_pct": 100.0,
+      "bridge": "addd8524d98d8d2c8844a7881b05033616f3e03098bb9eb9c9c62a699e6ddd0e",
+      "runner": "f545b08f7d7ce29597f602c427dccc006a5a86e703aa8a24188253189a6f3568",
+      "manifest": null,
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 726294,
+        "exact": 587585,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 194560
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 93217
+          },
+          "special": {
+            "total": 458752,
+            "value": 417046,
+            "exact": 299808
+          }
+        },
+        "sha256": "3993d73f28a275620addde6083ffd149a2ad4efe2d37d7e16f510f935785176d",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 61188,
+        "exact": 55184,
+        "sha256": "88b146b94d7b26033020ec0a6863b5633ffe25e8146f2084eb032a8db7d2e0c4",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 726294,
+            "exact": 587585,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 194560
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 93217
+              },
+              "special": {
+                "total": 458752,
+                "value": 417046,
+                "exact": 299808
+              }
+            },
+            "sha256": "3993d73f28a275620addde6083ffd149a2ad4efe2d37d7e16f510f935785176d",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 55184,
+            "sha256": "88b146b94d7b26033020ec0a6863b5633ffe25e8146f2084eb032a8db7d2e0c4",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 726294,
+            "exact": 587585,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 194560
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 93217
+              },
+              "special": {
+                "total": 458752,
+                "value": 417046,
+                "exact": 299808
+              }
+            },
+            "sha256": "3993d73f28a275620addde6083ffd149a2ad4efe2d37d7e16f510f935785176d",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 55184,
+            "sha256": "88b146b94d7b26033020ec0a6863b5633ffe25e8146f2084eb032a8db7d2e0c4",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 726294,
+            "exact": 587585,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 194560
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 93217
+              },
+              "special": {
+                "total": 458752,
+                "value": 417046,
+                "exact": 299808
+              }
+            },
+            "sha256": "3993d73f28a275620addde6083ffd149a2ad4efe2d37d7e16f510f935785176d",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 55184,
+            "sha256": "88b146b94d7b26033020ec0a6863b5633ffe25e8146f2084eb032a8db7d2e0c4",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 0
+    },
+    {
+      "id": "upstream",
+      "name": "上游发布 5d66dd11",
+      "speed": 76.1491318093853,
+      "eff": 31.421358249082953,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 231.75644654144594,
+        "skin": 63.013482844947546,
+        "cull": 28.43923528305557,
+        "intloop": 99.5268744077119,
+        "fp32": 69.69671604405873,
+        "fma": 91.68100440553728,
+        "hdr": 140.4837377114075,
+        "alpha": 14.546487848956104,
+        "rgb565": 178.13305923858428,
+        "deflate": 71.37741382983256,
+        "inflate": 78.87565904265999,
+        "fnmatch": 119.49310458758839,
+        "varint": 84.01084400971325,
+        "bfs": 79.22032587270917,
+        "reverse": 74.06649232725705,
+        "find": 78.86336433296881,
+        "sort": 71.54417094048459,
+        "transition": 67.11841476481875,
+        "state": 46.74751436686319
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 417103.5,
+        "skin": 2412343.25,
+        "cull": 5332208.25,
+        "intloop": 1773313.5,
+        "fp32": 471892.75,
+        "fma": 386218.5,
+        "hdr": 1348964.5,
+        "alpha": 4731075.0,
+        "rgb565": 348784.5,
+        "deflate": 7334687.5,
+        "inflate": 2089299.5,
+        "fnmatch": 3895271.0,
+        "varint": 3108536.5,
+        "bfs": 1327067.25,
+        "reverse": 976639.0,
+        "find": 1165685.75,
+        "sort": 1253465.5,
+        "transition": 3139950.5,
+        "state": 5929399.75
+      },
+      "paired_ns": {
+        "physics": 184682.0,
+        "skin": 529953.0,
+        "cull": 876639.25,
+        "intloop": 2107834.75,
+        "fp32": 163464.75,
+        "fma": 115446.75,
+        "hdr": 186601.5,
+        "alpha": 84585.0,
+        "rgb565": 108682.25,
+        "deflate": 3733126.5,
+        "inflate": 999799.0,
+        "fnmatch": 894236.75,
+        "varint": 2289116.0,
+        "bfs": 780987.0,
+        "reverse": 714309.75,
+        "find": 412718.75,
+        "sort": 358006.5,
+        "transition": 1168276.0,
+        "state": 1641931.25
+      },
+      "per_boot": [
+        {
+          "physics": 417488.25,
+          "skin": 2431725.75,
+          "cull": 5349045.0,
+          "intloop": 1783850.75,
+          "fp32": 472058.25,
+          "fma": 390383.75,
+          "hdr": 1351534.25,
+          "alpha": 4735702.25,
+          "rgb565": 349114.25,
+          "deflate": 7417104.75,
+          "inflate": 2107057.5,
+          "fnmatch": 3906490.75,
+          "varint": 3302685.5,
+          "bfs": 1339242.5,
+          "reverse": 980816.5,
+          "find": 1170212.75,
+          "sort": 1257375.5,
+          "transition": 3151788.5,
+          "state": 5974002.25
+        },
+        {
+          "physics": 416508.0,
+          "skin": 2401686.25,
+          "cull": 5316385.5,
+          "intloop": 1771363.75,
+          "fp32": 472458.0,
+          "fma": 384273.25,
+          "hdr": 1338957.75,
+          "alpha": 4713177.75,
+          "rgb565": 345930.75,
+          "deflate": 7268908.0,
+          "inflate": 2084360.0,
+          "fnmatch": 3888410.5,
+          "varint": 3105533.75,
+          "bfs": 1305472.5,
+          "reverse": 972146.0,
+          "find": 1158910.75,
+          "sort": 1245268.0,
+          "transition": 3132938.25,
+          "state": 5887907.75
+        },
+        {
+          "physics": 417231.0,
+          "skin": 2415878.5,
+          "cull": 5330065.25,
+          "intloop": 1773328.5,
+          "fp32": 471035.5,
+          "fma": 385361.25,
+          "hdr": 1359542.0,
+          "alpha": 4756467.5,
+          "rgb565": 349858.5,
+          "deflate": 7359872.5,
+          "inflate": 2089299.5,
+          "fnmatch": 3893118.25,
+          "varint": 3135341.0,
+          "bfs": 1349400.5,
+          "reverse": 975686.5,
+          "find": 1163905.5,
+          "sort": 1250815.25,
+          "transition": 3132298.75,
+          "state": 5918095.0
+        }
+      ],
+      "runs": [
+        76.1202770146811,
+        76.35822632953706,
+        75.78484036390454
+      ],
+      "native_speed": 100.17038561579888,
+      "core": 14698.857164,
+      "core_runs": [
+        14565.581531,
+        14709.667929,
+        14698.857164
+      ],
+      "core_pct": 43.29915849111766,
+      "bridge": "3dfb8003db662e8ba45d47d827ea6bc0856f254d0ce000707ebf5255a16dc23f",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "90a0af3fa5e03e00362580198c0cf7226870400f4fb4d30512c1a7d89c160964",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 722348,
+        "exact": 505521,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 193062,
+            "exact": 169248
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90933
+          },
+          "special": {
+            "total": 458752,
+            "value": 414598,
+            "exact": 245340
+          }
+        },
+        "sha256": "6f1c7b4d0476719a7db903bc2492826cb78aeafa12c4d919448114a1c30b4c56",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 61188,
+        "exact": 54668,
+        "sha256": "a2ba60ce6feb8f28ab18053fdf709ce5c14c8f98994c2c734dc937627c7d335c",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 722348,
+            "exact": 505521,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 193062,
+                "exact": 169248
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 414598,
+                "exact": 245340
+              }
+            },
+            "sha256": "6f1c7b4d0476719a7db903bc2492826cb78aeafa12c4d919448114a1c30b4c56",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 54668,
+            "sha256": "a2ba60ce6feb8f28ab18053fdf709ce5c14c8f98994c2c734dc937627c7d335c",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 722348,
+            "exact": 505521,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 193062,
+                "exact": 169248
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 414598,
+                "exact": 245340
+              }
+            },
+            "sha256": "6f1c7b4d0476719a7db903bc2492826cb78aeafa12c4d919448114a1c30b4c56",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 54668,
+            "sha256": "a2ba60ce6feb8f28ab18053fdf709ce5c14c8f98994c2c734dc937627c7d335c",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 722348,
+            "exact": 505521,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 193062,
+                "exact": 169248
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 414598,
+                "exact": 245340
+              }
+            },
+            "sha256": "6f1c7b4d0476719a7db903bc2492826cb78aeafa12c4d919448114a1c30b4c56",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 54668,
+            "sha256": "a2ba60ce6feb8f28ab18053fdf709ce5c14c8f98994c2c734dc937627c7d335c",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 23814
+    },
+    {
+      "id": "pinned",
+      "name": "上游同源 29380704",
+      "speed": 108.70304830437172,
+      "eff": 44.88186235113451,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 291.4766975105064,
+        "skin": 138.14944363345128,
+        "cull": 64.29380925236214,
+        "intloop": 99.55676984353961,
+        "fp32": 86.34007847934618,
+        "fma": 143.1795045980811,
+        "hdr": 173.4327839836879,
+        "alpha": 58.41166798541756,
+        "rgb565": 236.09745994982032,
+        "deflate": 86.07854526507475,
+        "inflate": 87.24518339859941,
+        "fnmatch": 150.79463466098034,
+        "varint": 87.78455418293504,
+        "bfs": 87.06560912704533,
+        "reverse": 83.73176194005296,
+        "find": 96.61835393381536,
+        "sort": 83.87828138573184,
+        "transition": 108.7511078372308,
+        "state": 100.29153812184322
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 331643.75,
+        "skin": 1100331.25,
+        "cull": 2358608.5,
+        "intloop": 1772781.0,
+        "fp32": 380928.25,
+        "fma": 247304.25,
+        "hdr": 1092686.0,
+        "alpha": 1178198.25,
+        "rgb565": 263154.25,
+        "deflate": 6082015.25,
+        "inflate": 1888870.75,
+        "fnmatch": 3086701.5,
+        "varint": 2974905.75,
+        "bfs": 1207488.25,
+        "reverse": 863904.25,
+        "find": 951474.5,
+        "sort": 1069146.25,
+        "transition": 1937897.5,
+        "state": 2763789.5
+      },
+      "paired_ns": {
+        "physics": 185662.0,
+        "skin": 531057.75,
+        "cull": 864662.25,
+        "intloop": 2106597.5,
+        "fp32": 163596.75,
+        "fma": 113172.0,
+        "hdr": 188122.25,
+        "alpha": 84857.0,
+        "rgb565": 109014.75,
+        "deflate": 3736726.0,
+        "inflate": 1000583.75,
+        "fnmatch": 891204.25,
+        "varint": 2305264.25,
+        "bfs": 782150.25,
+        "reverse": 714347.25,
+        "find": 418706.0,
+        "sort": 356824.0,
+        "transition": 1173008.25,
+        "state": 1644226.5
+      },
+      "per_boot": [
+        {
+          "physics": 333061.0,
+          "skin": 1104093.5,
+          "cull": 2369261.0,
+          "intloop": 1791066.5,
+          "fp32": 381798.5,
+          "fma": 248178.75,
+          "hdr": 1098598.25,
+          "alpha": 1177208.25,
+          "rgb565": 263631.5,
+          "deflate": 6101214.5,
+          "inflate": 1901327.75,
+          "fnmatch": 3095383.5,
+          "varint": 2990068.25,
+          "bfs": 1223628.25,
+          "reverse": 864769.5,
+          "find": 955814.0,
+          "sort": 1080150.75,
+          "transition": 1955687.75,
+          "state": 2763789.5
+        },
+        {
+          "physics": 331508.5,
+          "skin": 1096993.75,
+          "cull": 2357478.5,
+          "intloop": 1770383.5,
+          "fp32": 381125.75,
+          "fma": 245544.0,
+          "hdr": 1090253.25,
+          "alpha": 1175663.25,
+          "rgb565": 262899.0,
+          "deflate": 6109197.75,
+          "inflate": 1873698.25,
+          "fnmatch": 3086899.0,
+          "varint": 2966976.5,
+          "bfs": 1200567.75,
+          "reverse": 862346.5,
+          "find": 946854.0,
+          "sort": 1069146.25,
+          "transition": 1929924.75,
+          "state": 2701469.75
+        },
+        {
+          "physics": 330644.0,
+          "skin": 1098398.5,
+          "cull": 2357060.75,
+          "intloop": 1770045.75,
+          "fp32": 375538.5,
+          "fma": 249876.75,
+          "hdr": 1091588.5,
+          "alpha": 1179168.5,
+          "rgb565": 262124.25,
+          "deflate": 6034660.25,
+          "inflate": 1872513.0,
+          "fnmatch": 3078986.5,
+          "varint": 2973103.5,
+          "bfs": 1207615.25,
+          "reverse": 864159.25,
+          "find": 948636.5,
+          "sort": 1064686.25,
+          "transition": 1928284.75,
+          "state": 3142936.0
+        }
+      ],
+      "runs": [
+        108.9894845430933,
+        108.84567999225243,
+        107.90180426648381
+      ],
+      "native_speed": 100.10832554427166,
+      "core": 29481.132075,
+      "core_runs": [
+        29289.009299,
+        29481.132075,
+        29596.744358
+      ],
+      "core_pct": 86.84404481046208,
+      "bridge": "8be76ef7e9f14831c7838bd24f4f6e3fdd7ac72efb5599513c27327370360fa5",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "bbb82392766bdfdd9e1dd62ac54f8d991b04155815384e5d92af769e8bbfbc1e",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 736479,
+        "exact": 564524,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 172016
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90933
+          },
+          "special": {
+            "total": 458752,
+            "value": 427231,
+            "exact": 301575
+          }
+        },
+        "sha256": "ab6ab4a66ec406dd4b8721bf53dd69eaad413954a2b8cfd1b0810ed3b057d104",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 61188,
+        "exact": 56676,
+        "sha256": "5680da8d06a710eafcc8678ce9c6f7d5b94b5a18511224c2be4455fd486c5422",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 736479,
+            "exact": 564524,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 427231,
+                "exact": 301575
+              }
+            },
+            "sha256": "ab6ab4a66ec406dd4b8721bf53dd69eaad413954a2b8cfd1b0810ed3b057d104",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 56676,
+            "sha256": "5680da8d06a710eafcc8678ce9c6f7d5b94b5a18511224c2be4455fd486c5422",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 736479,
+            "exact": 564524,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 427231,
+                "exact": 301575
+              }
+            },
+            "sha256": "ab6ab4a66ec406dd4b8721bf53dd69eaad413954a2b8cfd1b0810ed3b057d104",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 56676,
+            "sha256": "5680da8d06a710eafcc8678ce9c6f7d5b94b5a18511224c2be4455fd486c5422",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 736479,
+            "exact": 564524,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 427231,
+                "exact": 301575
+              }
+            },
+            "sha256": "ab6ab4a66ec406dd4b8721bf53dd69eaad413954a2b8cfd1b0810ed3b057d104",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 61188,
+            "exact": 56676,
+            "sha256": "5680da8d06a710eafcc8678ce9c6f7d5b94b5a18511224c2be4455fd486c5422",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 22544
+    },
+    {
+      "id": "v1.0.0",
+      "name": "v1.0.0",
+      "speed": 108.43554433107954,
+      "eff": 44.67615950602905,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 288.6909277155929,
+        "skin": 137.26506778590425,
+        "cull": 64.18523547115977,
+        "intloop": 98.41225985531376,
+        "fp32": 86.10150300896308,
+        "fma": 141.30395960680283,
+        "hdr": 172.61330654214714,
+        "alpha": 58.32282479641828,
+        "rgb565": 235.71230071599496,
+        "deflate": 85.87030112979183,
+        "inflate": 87.27441932637728,
+        "fnmatch": 150.42879709211556,
+        "varint": 87.45403360649452,
+        "bfs": 86.97918735025085,
+        "reverse": 83.77976608427579,
+        "find": 96.45243406790131,
+        "sort": 83.70332309421204,
+        "transition": 108.03166695970839,
+        "state": 102.87781499510218
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 334844.0,
+        "skin": 1107420.5,
+        "cull": 2362598.25,
+        "intloop": 1793398.0,
+        "fp32": 381983.75,
+        "fma": 250586.75,
+        "hdr": 1097873.5,
+        "alpha": 1179993.0,
+        "rgb565": 263584.25,
+        "deflate": 6096764.75,
+        "inflate": 1888238.0,
+        "fnmatch": 3094208.25,
+        "varint": 2986149.0,
+        "bfs": 1208688.0,
+        "reverse": 863409.25,
+        "find": 953111.25,
+        "sort": 1071381.0,
+        "transition": 1950803.0,
+        "state": 2694309.75
+      },
+      "paired_ns": {
+        "physics": 186789.5,
+        "skin": 533648.0,
+        "cull": 888591.75,
+        "intloop": 2153667.25,
+        "fp32": 167289.25,
+        "fma": 92662.5,
+        "hdr": 188332.0,
+        "alpha": 85305.0,
+        "rgb565": 109462.0,
+        "deflate": 3777928.5,
+        "inflate": 1005536.25,
+        "fnmatch": 890301.5,
+        "varint": 2325371.5,
+        "bfs": 783312.5,
+        "reverse": 716302.0,
+        "find": 427933.5,
+        "sort": 360056.25,
+        "transition": 1174668.0,
+        "state": 1654691.5
+      },
+      "per_boot": [
+        {
+          "physics": 337333.75,
+          "skin": 1116036.0,
+          "cull": 2369943.5,
+          "intloop": 1799843.25,
+          "fp32": 381659.0,
+          "fma": 249541.5,
+          "hdr": 1100075.5,
+          "alpha": 1182240.5,
+          "rgb565": 266196.75,
+          "deflate": 6132542.0,
+          "inflate": 1933115.25,
+          "fnmatch": 3112661.0,
+          "varint": 3003484.0,
+          "bfs": 1219532.75,
+          "reverse": 867406.75,
+          "find": 954963.5,
+          "sort": 1071381.0,
+          "transition": 1939345.25,
+          "state": 2698812.25
+        },
+        {
+          "physics": 333073.75,
+          "skin": 1110510.75,
+          "cull": 2362598.25,
+          "intloop": 1790828.25,
+          "fp32": 382138.5,
+          "fma": 249094.25,
+          "hdr": 1096790.75,
+          "alpha": 1179633.5,
+          "rgb565": 263584.25,
+          "deflate": 6110635.0,
+          "inflate": 1902350.5,
+          "fnmatch": 3094208.25,
+          "varint": 2986784.0,
+          "bfs": 1207178.0,
+          "reverse": 866508.75,
+          "find": 951859.0,
+          "sort": 1084999.0,
+          "transition": 1966997.75,
+          "state": 3232675.5
+        },
+        {
+          "physics": 334688.75,
+          "skin": 1102915.5,
+          "cull": 2346836.25,
+          "intloop": 1769573.25,
+          "fp32": 384948.25,
+          "fma": 253239.0,
+          "hdr": 1095466.0,
+          "alpha": 1179605.25,
+          "rgb565": 264111.5,
+          "deflate": 6024130.5,
+          "inflate": 1875603.0,
+          "fnmatch": 3084191.0,
+          "varint": 2968558.75,
+          "bfs": 1213035.75,
+          "reverse": 862789.25,
+          "find": 951508.75,
+          "sort": 1063981.0,
+          "transition": 1941985.5,
+          "state": 2690560.25
+        }
+      ],
+      "runs": [
+        108.76429499460416,
+        107.06818987236085,
+        108.36725277638827
+      ],
+      "native_speed": 100.32176743943913,
+      "core": 27069.093862,
+      "core_runs": [
+        29008.630067,
+        26970.534691,
+        27069.093862
+      ],
+      "core_pct": 79.73878324447391,
+      "bridge": "f0a1becd0adf55e77c953f385199c34bd176442ccbdb4548e3506940570275c7",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "39caef3285e822be6681b736c2ad24470e4b8516ba85f14e48a82364254f344c",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 743574,
+        "exact": 577323,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 172016
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90933
+          },
+          "special": {
+            "total": 458752,
+            "value": 434326,
+            "exact": 314374
+          }
+        },
+        "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 22544
+    },
+    {
+      "id": "v1.0.1",
+      "name": "v1.0.1",
+      "speed": 108.53013194849866,
+      "eff": 45.034798713693476,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 290.6963648829894,
+        "skin": 136.77812739851876,
+        "cull": 64.15520936631658,
+        "intloop": 98.80989104687599,
+        "fp32": 86.09998154404363,
+        "fma": 141.56255372227932,
+        "hdr": 172.75063394441617,
+        "alpha": 58.39022136699272,
+        "rgb565": 236.11361034445082,
+        "deflate": 86.17610595065891,
+        "inflate": 86.36276213262913,
+        "fnmatch": 150.81616969661425,
+        "varint": 87.33348081160537,
+        "bfs": 86.63672625288353,
+        "reverse": 83.78927646315277,
+        "find": 96.77580318056187,
+        "sort": 83.8502632296201,
+        "transition": 109.44135050808801,
+        "state": 102.43544284571169
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 332534.0,
+        "skin": 1111363.0,
+        "cull": 2363704.0,
+        "intloop": 1786181.0,
+        "fp32": 381990.5,
+        "fma": 250129.0,
+        "hdr": 1097000.75,
+        "alpha": 1178631.0,
+        "rgb565": 263136.25,
+        "deflate": 6075129.75,
+        "inflate": 1908170.5,
+        "fnmatch": 3086260.75,
+        "varint": 2990271.0,
+        "bfs": 1213465.75,
+        "reverse": 863311.25,
+        "find": 949926.5,
+        "sort": 1069503.5,
+        "transition": 1925675.25,
+        "state": 2705945.25
+      },
+      "paired_ns": {
+        "physics": 186344.25,
+        "skin": 531535.5,
+        "cull": 881506.5,
+        "intloop": 2150504.75,
+        "fp32": 166764.5,
+        "fma": 109329.5,
+        "hdr": 187999.5,
+        "alpha": 85289.5,
+        "rgb565": 109594.75,
+        "deflate": 3761595.75,
+        "inflate": 1004761.75,
+        "fnmatch": 899124.25,
+        "varint": 2318216.5,
+        "bfs": 782849.25,
+        "reverse": 715669.75,
+        "find": 421243.25,
+        "sort": 362743.5,
+        "transition": 1174908.0,
+        "state": 1650671.5
+      },
+      "per_boot": [
+        {
+          "physics": 336511.25,
+          "skin": 1119088.75,
+          "cull": 2367336.0,
+          "intloop": 1789571.0,
+          "fp32": 384903.25,
+          "fma": 251254.0,
+          "hdr": 1099760.5,
+          "alpha": 1183457.75,
+          "rgb565": 263406.5,
+          "deflate": 6140671.75,
+          "inflate": 1908170.5,
+          "fnmatch": 3101841.0,
+          "varint": 2992308.5,
+          "bfs": 1213465.75,
+          "reverse": 870584.0,
+          "find": 951987.0,
+          "sort": 1075898.5,
+          "transition": 1956448.0,
+          "state": 2712957.25
+        },
+        {
+          "physics": 339094.0,
+          "skin": 1122335.75,
+          "cull": 2377923.75,
+          "intloop": 1791246.25,
+          "fp32": 384853.75,
+          "fma": 249534.0,
+          "hdr": 1099133.25,
+          "alpha": 1179665.75,
+          "rgb565": 263021.5,
+          "deflate": 6103385.0,
+          "inflate": 1915047.75,
+          "fnmatch": 3083625.75,
+          "varint": 2993438.75,
+          "bfs": 1218370.75,
+          "reverse": 865231.5,
+          "find": 949534.5,
+          "sort": 1068056.0,
+          "transition": 1923940.0,
+          "state": 2927711.75
+        },
+        {
+          "physics": 330518.25,
+          "skin": 1110823.25,
+          "cull": 2357519.25,
+          "intloop": 1770350.5,
+          "fp32": 378723.0,
+          "fma": 249394.25,
+          "hdr": 1092583.5,
+          "alpha": 1175060.75,
+          "rgb565": 263506.25,
+          "deflate": 6009370.0,
+          "inflate": 1877903.0,
+          "fnmatch": 3082435.75,
+          "varint": 2970436.25,
+          "bfs": 1200380.75,
+          "reverse": 860199.5,
+          "find": 949131.25,
+          "sort": 1068631.25,
+          "transition": 1923362.75,
+          "state": 2678655.0
+        }
+      ],
+      "runs": [
+        108.79942306809728,
+        107.53871549973049,
+        108.7539272980655
+      ],
+      "native_speed": 99.60965795156051,
+      "core": 26845.637584,
+      "core_runs": [
+        26845.637584,
+        26788.106081,
+        29357.798165
+      ],
+      "core_pct": 79.08053691355138,
+      "bridge": "47a292f145d3ab435a1033f1f23ae66ca200eed38781978f81d94138d599fd0a",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "ed9785151f248905ae7f5fe8e169f4f489e144ff30cb92f809340cbdb168ce2f",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 743574,
+        "exact": 577323,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 172016
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90933
+          },
+          "special": {
+            "total": 458752,
+            "value": 434326,
+            "exact": 314374
+          }
+        },
+        "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 22544
+    },
+    {
+      "id": "v1.0.2",
+      "name": "v1.0.2",
+      "speed": 108.41537578333661,
+      "eff": 44.84338595991975,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 289.96629133436073,
+        "skin": 136.9623067958051,
+        "cull": 64.2226733541672,
+        "intloop": 98.86524111560676,
+        "fp32": 85.36226119557452,
+        "fma": 140.85161988372715,
+        "hdr": 171.91616723009673,
+        "alpha": 58.30245587267593,
+        "rgb565": 235.8738248791067,
+        "deflate": 86.41439121223499,
+        "inflate": 87.63048933950984,
+        "fnmatch": 150.60644378677836,
+        "varint": 87.29450836774629,
+        "bfs": 86.94505494505495,
+        "reverse": 83.39534413183009,
+        "find": 96.56456455825577,
+        "sort": 83.68244897521178,
+        "transition": 108.55756489354715,
+        "state": 102.27378010477
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 333371.25,
+        "skin": 1109868.5,
+        "cull": 2361221.0,
+        "intloop": 1785181.0,
+        "fp32": 385291.75,
+        "fma": 251391.5,
+        "hdr": 1102325.5,
+        "alpha": 1180405.25,
+        "rgb565": 263403.75,
+        "deflate": 6058377.75,
+        "inflate": 1880565.5,
+        "fnmatch": 3090558.5,
+        "varint": 2991606.0,
+        "bfs": 1209162.5,
+        "reverse": 867389.25,
+        "find": 952004.5,
+        "sort": 1071648.25,
+        "transition": 1941352.5,
+        "state": 2710222.5
+      },
+      "paired_ns": {
+        "physics": 186100.0,
+        "skin": 531588.0,
+        "cull": 894717.0,
+        "intloop": 2152684.5,
+        "fp32": 167179.5,
+        "fma": 100684.5,
+        "hdr": 188224.5,
+        "alpha": 85287.25,
+        "rgb565": 109572.25,
+        "deflate": 3774063.75,
+        "inflate": 1008121.75,
+        "fnmatch": 900659.5,
+        "varint": 2301733.5,
+        "bfs": 785312.0,
+        "reverse": 717692.75,
+        "find": 422156.25,
+        "sort": 358926.25,
+        "transition": 1179158.0,
+        "state": 1652394.0
+      },
+      "per_boot": [
+        {
+          "physics": 333536.5,
+          "skin": 1111518.25,
+          "cull": 2376693.5,
+          "intloop": 1792621.0,
+          "fp32": 385929.0,
+          "fma": 252108.75,
+          "hdr": 1102878.5,
+          "alpha": 1185687.75,
+          "rgb565": 263403.75,
+          "deflate": 6058377.75,
+          "inflate": 1907742.75,
+          "fnmatch": 3090558.5,
+          "varint": 2997474.0,
+          "bfs": 1210807.75,
+          "reverse": 868296.5,
+          "find": 955257.0,
+          "sort": 1077618.25,
+          "transition": 1966843.0,
+          "state": 2734722.75
+        },
+        {
+          "physics": 334488.75,
+          "skin": 1111135.5,
+          "cull": 2368476.25,
+          "intloop": 1790491.25,
+          "fp32": 386259.0,
+          "fma": 251391.5,
+          "hdr": 1103273.5,
+          "alpha": 1183653.5,
+          "rgb565": 265822.0,
+          "deflate": 6105102.25,
+          "inflate": 1900640.5,
+          "fnmatch": 3105855.75,
+          "varint": 2990566.5,
+          "bfs": 1228380.25,
+          "reverse": 866299.0,
+          "find": 952489.0,
+          "sort": 1073638.25,
+          "transition": 1934252.75,
+          "state": 2695557.25
+        },
+        {
+          "physics": 332033.75,
+          "skin": 1106369.25,
+          "cull": 2338361.0,
+          "intloop": 1769585.75,
+          "fp32": 377633.5,
+          "fma": 247379.0,
+          "hdr": 1089186.0,
+          "alpha": 1172287.75,
+          "rgb565": 262099.0,
+          "deflate": 6030577.5,
+          "inflate": 1878390.5,
+          "fnmatch": 3081458.5,
+          "varint": 2964804.0,
+          "bfs": 1196770.75,
+          "reverse": 862404.5,
+          "find": 947684.5,
+          "sort": 1069743.5,
+          "transition": 1924970.25,
+          "state": 2719162.5
+        }
+      ],
+      "runs": [
+        108.80744985170449,
+        107.87829359633496,
+        108.8305738361366
+      ],
+      "native_speed": 99.92906549999458,
+      "core": 27296.301351,
+      "core_runs": [
+        29002.320186,
+        26888.948642,
+        27296.301351
+      ],
+      "core_pct": 80.40807970519974,
+      "bridge": "fe54536b5401654f4abb2ad779c67774794be45d8b222b6a461d9920a543c001",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "e2cea45087198144b8b0d3bdd60a2c29dbb7dc4f7729ac72a2c35320daa72fc4",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 743574,
+        "exact": 577323,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 172016
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90933
+          },
+          "special": {
+            "total": 458752,
+            "value": 434326,
+            "exact": 314374
+          }
+        },
+        "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 743574,
+            "exact": 577323,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 172016
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90933
+              },
+              "special": {
+                "total": 458752,
+                "value": 434326,
+                "exact": 314374
+              }
+            },
+            "sha256": "baf9b46f013141d26ac2700679b5b8024f52a6a4dbb453f885ec39f14544cf75",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 22544
+    },
+    {
+      "id": "v1.1.0",
+      "name": "v1.1.0",
+      "speed": 129.5987894532377,
+      "eff": 53.60599177875545,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 292.1748822167062,
+        "skin": 146.8503783922165,
+        "cull": 115.19943252605671,
+        "intloop": 99.71161473151837,
+        "fp32": 97.14173688827455,
+        "fma": 146.22758484694873,
+        "hdr": 176.09298731902408,
+        "alpha": 183.0292952348785,
+        "rgb565": 244.73753663378818,
+        "deflate": 95.05392129339023,
+        "inflate": 94.95219472143297,
+        "fnmatch": 197.42192700752835,
+        "varint": 93.5205726743832,
+        "bfs": 94.85393961977474,
+        "reverse": 81.4281685923471,
+        "find": 126.00347664708124,
+        "sort": 105.56987335297505,
+        "transition": 123.68477617371158,
+        "state": 117.88514622584034
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 330851.25,
+        "skin": 1035136.25,
+        "cull": 1316360.0,
+        "intloop": 1770028.0,
+        "fp32": 338571.0,
+        "fma": 242149.25,
+        "hdr": 1076179.0,
+        "alpha": 376008.25,
+        "rgb565": 253864.0,
+        "deflate": 5507726.75,
+        "inflate": 1735556.25,
+        "fnmatch": 2357681.5,
+        "varint": 2792442.0,
+        "bfs": 1108343.0,
+        "reverse": 888344.0,
+        "find": 729582.25,
+        "sort": 849467.25,
+        "transition": 1703916.25,
+        "state": 2351311.5
+      },
+      "paired_ns": {
+        "physics": 185884.25,
+        "skin": 529886.0,
+        "cull": 884474.25,
+        "intloop": 2128375.0,
+        "fp32": 165066.75,
+        "fma": 111142.25,
+        "hdr": 187099.5,
+        "alpha": 84912.25,
+        "rgb565": 109081.75,
+        "deflate": 3755781.0,
+        "inflate": 1000643.75,
+        "fnmatch": 896316.5,
+        "varint": 2311856.5,
+        "bfs": 778004.75,
+        "reverse": 716674.5,
+        "find": 421011.0,
+        "sort": 358770.75,
+        "transition": 1164633.25,
+        "state": 1644641.75
+      },
+      "per_boot": [
+        {
+          "physics": 332601.0,
+          "skin": 1041861.0,
+          "cull": 1319701.75,
+          "intloop": 1790220.75,
+          "fp32": 345588.5,
+          "fma": 245334.5,
+          "hdr": 1081388.25,
+          "alpha": 377256.0,
+          "rgb565": 254464.25,
+          "deflate": 5533521.75,
+          "inflate": 1766138.25,
+          "fnmatch": 2372611.0,
+          "varint": 2975754.0,
+          "bfs": 1114118.0,
+          "reverse": 888797.0,
+          "find": 727919.5,
+          "sort": 848349.5,
+          "transition": 1706826.25,
+          "state": 2353076.0
+        },
+        {
+          "physics": 328823.5,
+          "skin": 1033926.25,
+          "cull": 1314530.25,
+          "intloop": 1776033.0,
+          "fp32": 339221.25,
+          "fma": 241282.0,
+          "hdr": 1075664.25,
+          "alpha": 377841.5,
+          "rgb565": 253644.25,
+          "deflate": 5386930.5,
+          "inflate": 1725016.0,
+          "fnmatch": 2352433.5,
+          "varint": 2786852.0,
+          "bfs": 1118960.5,
+          "reverse": 885121.75,
+          "find": 734227.25,
+          "sort": 855104.0,
+          "transition": 1687256.25,
+          "state": 2344049.0
+        },
+        {
+          "physics": 329414.0,
+          "skin": 1029143.25,
+          "cull": 1312425.25,
+          "intloop": 1764371.0,
+          "fp32": 333918.75,
+          "fma": 240746.25,
+          "hdr": 1073343.25,
+          "alpha": 374518.5,
+          "rgb565": 253223.75,
+          "deflate": 5496574.75,
+          "inflate": 1751526.25,
+          "fnmatch": 2355949.0,
+          "varint": 2783602.0,
+          "bfs": 1096627.75,
+          "reverse": 888596.75,
+          "find": 730475.0,
+          "sort": 846639.5,
+          "transition": 1700919.0,
+          "state": 2371584.0
+        }
+      ],
+      "runs": [
+        129.42249511606764,
+        129.54510108239828,
+        129.52500598443592
+      ],
+      "native_speed": 99.92794429391769,
+      "core": 36589.828028,
+      "core_runs": [
+        36583.135175,
+        36589.828028,
+        36893.562073
+      ],
+      "core_pct": 107.78448591413984,
+      "bridge": "8e057e2f7babe22cc95b258b5b72075b796334406117e323d7a4946af648207c",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "454f27b7eb42aac7f044e9f9f42a80c00867497ec7a5d0fc8d6f191626427523",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 744442,
+        "exact": 581190,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 171500
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90112
+          },
+          "special": {
+            "total": 458752,
+            "value": 435194,
+            "exact": 319578
+          }
+        },
+        "sha256": "5aeabf2c0cf13d9be5a364d3868a3497f7f8403c0eb7536c682fbecb09be2b64",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 744442,
+            "exact": 581190,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 171500
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 435194,
+                "exact": 319578
+              }
+            },
+            "sha256": "5aeabf2c0cf13d9be5a364d3868a3497f7f8403c0eb7536c682fbecb09be2b64",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 744442,
+            "exact": 581190,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 171500
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 435194,
+                "exact": 319578
+              }
+            },
+            "sha256": "5aeabf2c0cf13d9be5a364d3868a3497f7f8403c0eb7536c682fbecb09be2b64",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 744442,
+            "exact": 581190,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 171500
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 435194,
+                "exact": 319578
+              }
+            },
+            "sha256": "5aeabf2c0cf13d9be5a364d3868a3497f7f8403c0eb7536c682fbecb09be2b64",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 23060
+    },
+    {
+      "id": "v1.2.0",
+      "name": "v1.2.0",
+      "speed": 140.86279214691572,
+      "eff": 58.31470613494022,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 313.87852545994144,
+        "skin": 180.0153121221559,
+        "cull": 124.55498965798984,
+        "intloop": 98.98487036205637,
+        "fp32": 119.26865421314827,
+        "fma": 148.63060202300886,
+        "hdr": 177.46593457481166,
+        "alpha": 188.11311574663142,
+        "rgb565": 246.9307070387913,
+        "deflate": 111.19338851646386,
+        "inflate": 106.54530490248102,
+        "fnmatch": 199.07988356946706,
+        "varint": 104.64257643964257,
+        "bfs": 116.19393083340654,
+        "reverse": 85.7092965493217,
+        "find": 164.1713827520747,
+        "sort": 97.19978528462659,
+        "transition": 133.84245693949498,
+        "state": 125.68044391404652
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 307974.0,
+        "skin": 844429.0,
+        "cull": 1217485.75,
+        "intloop": 1783023.5,
+        "fp32": 275758.75,
+        "fma": 238234.25,
+        "hdr": 1067853.25,
+        "alpha": 365846.5,
+        "rgb565": 251609.25,
+        "deflate": 4708292.75,
+        "inflate": 1546711.75,
+        "fnmatch": 2338046.5,
+        "varint": 2495645.5,
+        "bfs": 904786.5,
+        "reverse": 843971.75,
+        "find": 559963.0,
+        "sort": 922616.75,
+        "transition": 1574601.25,
+        "state": 2205472.0
+      },
+      "paired_ns": {
+        "physics": 185946.75,
+        "skin": 531267.75,
+        "cull": 888079.25,
+        "intloop": 2120024.5,
+        "fp32": 164839.5,
+        "fma": 112032.25,
+        "hdr": 188216.5,
+        "alpha": 85301.75,
+        "rgb565": 109482.25,
+        "deflate": 3741816.0,
+        "inflate": 1004311.25,
+        "fnmatch": 894059.0,
+        "varint": 2302931.25,
+        "bfs": 782354.75,
+        "reverse": 714644.75,
+        "find": 416653.75,
+        "sort": 356471.0,
+        "transition": 1176118.0,
+        "state": 1649634.0
+      },
+      "per_boot": [
+        {
+          "physics": 308189.25,
+          "skin": 849229.25,
+          "cull": 1223673.0,
+          "intloop": 1783023.5,
+          "fp32": 275804.0,
+          "fma": 238234.25,
+          "hdr": 1069898.75,
+          "alpha": 366940.75,
+          "rgb565": 252657.0,
+          "deflate": 4787893.0,
+          "inflate": 1573991.5,
+          "fnmatch": 2348596.25,
+          "varint": 2494118.0,
+          "bfs": 907986.75,
+          "reverse": 847504.0,
+          "find": 561410.5,
+          "sort": 924406.5,
+          "transition": 1587806.75,
+          "state": 2186792.0
+        },
+        {
+          "physics": 311161.25,
+          "skin": 847414.0,
+          "cull": 1225557.5,
+          "intloop": 1795358.25,
+          "fp32": 278354.0,
+          "fma": 241147.0,
+          "hdr": 1070131.25,
+          "alpha": 367096.25,
+          "rgb565": 251644.25,
+          "deflate": 4683562.75,
+          "inflate": 1546711.75,
+          "fnmatch": 2338046.5,
+          "varint": 2502045.75,
+          "bfs": 904786.5,
+          "reverse": 846633.75,
+          "find": 561820.5,
+          "sort": 921891.5,
+          "transition": 1569504.0,
+          "state": 2221842.0
+        },
+        {
+          "physics": 304723.75,
+          "skin": 841001.25,
+          "cull": 1206267.75,
+          "intloop": 1750591.0,
+          "fp32": 271291.5,
+          "fma": 235099.25,
+          "hdr": 1060473.25,
+          "alpha": 362873.25,
+          "rgb565": 250256.5,
+          "deflate": 4612850.25,
+          "inflate": 1526036.75,
+          "fnmatch": 2312968.5,
+          "varint": 2485095.75,
+          "bfs": 926078.75,
+          "reverse": 840637.0,
+          "find": 556920.25,
+          "sort": 925271.75,
+          "transition": 1570296.75,
+          "state": 2200724.5
+        }
+      ],
+      "runs": [
+        141.379616668322,
+        140.12666458502386,
+        141.39106728974227
+      ],
+      "native_speed": 99.84298231459107,
+      "core": 41677.520188,
+      "core_runs": [
+        41677.520188,
+        41513.154481,
+        42060.988433
+      ],
+      "core_pct": 122.77155509455145,
+      "bridge": "37202732aca2ce5599c52e2e4cc1d2aa7f19682b5159196712585f0b16605ad1",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "f62cf5e99a17ca863bf2cda34b0a157b23938efa4154f0d595549b23f8809dcd",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 746436,
+        "exact": 597904,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 184436
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90112
+          },
+          "special": {
+            "total": 458752,
+            "value": 437188,
+            "exact": 323356
+          }
+        },
+        "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 10124
+    },
+    {
+      "id": "v1.2.2",
+      "name": "v1.2.2",
+      "speed": 140.8457353915104,
+      "eff": 58.1914217895089,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 313.35427409545065,
+        "skin": 179.54271044735924,
+        "cull": 125.14970183426139,
+        "intloop": 98.5987477136948,
+        "fp32": 118.48557854682187,
+        "fma": 147.57151668722702,
+        "hdr": 177.72598608775328,
+        "alpha": 187.44742380920928,
+        "rgb565": 246.6760498513116,
+        "deflate": 112.32455022422813,
+        "inflate": 106.89275381778079,
+        "fnmatch": 199.17489014706786,
+        "varint": 104.87358533774042,
+        "bfs": 116.49582923219144,
+        "reverse": 85.57927557870178,
+        "find": 163.87149273758652,
+        "sort": 97.22744813069382,
+        "transition": 134.23522637666133,
+        "state": 125.61423289629523
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 308489.25,
+        "skin": 846651.75,
+        "cull": 1211700.25,
+        "intloop": 1790006.0,
+        "fp32": 277581.25,
+        "fma": 239944.0,
+        "hdr": 1066290.75,
+        "alpha": 367145.75,
+        "rgb565": 251869.0,
+        "deflate": 4660878.0,
+        "inflate": 1541684.25,
+        "fnmatch": 2336931.25,
+        "varint": 2490148.25,
+        "bfs": 902441.75,
+        "reverse": 845254.0,
+        "find": 560987.75,
+        "sort": 922354.25,
+        "transition": 1569994.0,
+        "state": 2206634.5
+      },
+      "paired_ns": {
+        "physics": 186874.25,
+        "skin": 532105.0,
+        "cull": 895359.0,
+        "intloop": 2141842.0,
+        "fp32": 166936.75,
+        "fma": 98740.0,
+        "hdr": 188271.75,
+        "alpha": 85362.0,
+        "rgb565": 109555.0,
+        "deflate": 3784366.5,
+        "inflate": 1007526.0,
+        "fnmatch": 900024.0,
+        "varint": 2338506.25,
+        "bfs": 780470.0,
+        "reverse": 715762.25,
+        "find": 417896.0,
+        "sort": 359443.25,
+        "transition": 1174258.5,
+        "state": 1655908.25
+      },
+      "per_boot": [
+        {
+          "physics": 309116.0,
+          "skin": 847909.5,
+          "cull": 1220883.0,
+          "intloop": 1791576.0,
+          "fp32": 279334.5,
+          "fma": 240321.5,
+          "hdr": 1067816.0,
+          "alpha": 366683.5,
+          "rgb565": 252134.0,
+          "deflate": 4669217.75,
+          "inflate": 1553034.0,
+          "fnmatch": 2343369.0,
+          "varint": 2498068.25,
+          "bfs": 901919.25,
+          "reverse": 850931.75,
+          "find": 560987.75,
+          "sort": 932748.25,
+          "transition": 1581194.0,
+          "state": 2228768.75
+        },
+        {
+          "physics": 311003.75,
+          "skin": 847389.25,
+          "cull": 1211905.25,
+          "intloop": 1790938.25,
+          "fp32": 279168.75,
+          "fma": 240534.0,
+          "hdr": 1071073.25,
+          "alpha": 367558.5,
+          "rgb565": 253026.25,
+          "deflate": 4679490.5,
+          "inflate": 1544151.75,
+          "fnmatch": 2338878.25,
+          "varint": 2495743.5,
+          "bfs": 907562.0,
+          "reverse": 844676.75,
+          "find": 564305.25,
+          "sort": 920721.75,
+          "transition": 1565829.0,
+          "state": 2207324.0
+        },
+        {
+          "physics": 306131.25,
+          "skin": 843549.5,
+          "cull": 1203900.5,
+          "intloop": 1757143.25,
+          "fp32": 273024.25,
+          "fma": 235261.5,
+          "hdr": 1062303.5,
+          "alpha": 365326.25,
+          "rgb565": 250466.75,
+          "deflate": 4634512.25,
+          "inflate": 1532179.5,
+          "fnmatch": 2325319.0,
+          "varint": 2481603.0,
+          "bfs": 895206.5,
+          "reverse": 842859.25,
+          "find": 556397.75,
+          "sort": 918376.75,
+          "transition": 1564296.75,
+          "state": 2194977.25
+        }
+      ],
+      "runs": [
+        141.36530326717468,
+        140.24405556874314,
+        141.44869166648652
+      ],
+      "native_speed": 100.04239428238752,
+      "core": 41480.86695,
+      "core_runs": [
+        41467.965996,
+        41480.86695,
+        41710.114703
+      ],
+      "core_pct": 122.1922638187094,
+      "bridge": "37202732aca2ce5599c52e2e4cc1d2aa7f19682b5159196712585f0b16605ad1",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "f62cf5e99a17ca863bf2cda34b0a157b23938efa4154f0d595549b23f8809dcd",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 746436,
+        "exact": 597904,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 184436
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90112
+          },
+          "special": {
+            "total": 458752,
+            "value": 437188,
+            "exact": 323356
+          }
+        },
+        "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 10124
+    },
+    {
+      "id": "v1.2.3",
+      "name": "v1.2.3",
+      "speed": 140.78103466880503,
+      "eff": 58.09153561979639,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 313.5046802852359,
+        "skin": 179.1908482027739,
+        "cull": 125.19774750610999,
+        "intloop": 98.8552596848397,
+        "fp32": 118.52187191718807,
+        "fma": 147.39153419331743,
+        "hdr": 177.5402939462585,
+        "alpha": 188.1377999089663,
+        "rgb565": 246.3899128138118,
+        "deflate": 112.30623763578382,
+        "inflate": 106.68708652815148,
+        "fnmatch": 200.93753042125354,
+        "varint": 104.25862169632845,
+        "bfs": 116.0592126561436,
+        "reverse": 85.41377926990079,
+        "find": 163.71033230045947,
+        "sort": 97.19954824255733,
+        "transition": 133.2686009037035,
+        "state": 125.9364026952423
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 308341.25,
+        "skin": 848314.25,
+        "cull": 1211235.25,
+        "intloop": 1785361.25,
+        "fp32": 277496.25,
+        "fma": 240237.0,
+        "hdr": 1067406.0,
+        "alpha": 365798.5,
+        "rgb565": 252161.5,
+        "deflate": 4661638.0,
+        "inflate": 1544656.25,
+        "fnmatch": 2316431.5,
+        "varint": 2504836.25,
+        "bfs": 905836.75,
+        "reverse": 846891.75,
+        "find": 561540.0,
+        "sort": 922619.0,
+        "transition": 1581381.5,
+        "state": 2200989.5
+      },
+      "paired_ns": {
+        "physics": 186199.75,
+        "skin": 531748.0,
+        "cull": 879299.0,
+        "intloop": 2138129.75,
+        "fp32": 166969.25,
+        "fma": 101454.75,
+        "hdr": 188344.25,
+        "alpha": 85370.25,
+        "rgb565": 109507.25,
+        "deflate": 3752630.75,
+        "inflate": 1003235.75,
+        "fnmatch": 893268.75,
+        "varint": 2325991.25,
+        "bfs": 784696.75,
+        "reverse": 715539.75,
+        "find": 418693.75,
+        "sort": 358806.0,
+        "transition": 1173575.5,
+        "state": 1645664.25
+      },
+      "per_boot": [
+        {
+          "physics": 308813.5,
+          "skin": 847421.75,
+          "cull": 1211945.0,
+          "intloop": 1792100.75,
+          "fp32": 277674.25,
+          "fma": 240366.75,
+          "hdr": 1069481.0,
+          "alpha": 365263.75,
+          "rgb565": 251696.5,
+          "deflate": 4675953.0,
+          "inflate": 1547881.0,
+          "fnmatch": 2318546.0,
+          "varint": 2511713.5,
+          "bfs": 945321.5,
+          "reverse": 846449.5,
+          "find": 559285.5,
+          "sort": 919019.0,
+          "transition": 1580201.25,
+          "state": 2200989.5
+        },
+        {
+          "physics": 308494.0,
+          "skin": 849024.25,
+          "cull": 1216215.25,
+          "intloop": 1791823.5,
+          "fp32": 278264.0,
+          "fma": 241013.75,
+          "hdr": 1070493.25,
+          "alpha": 367141.5,
+          "rgb565": 253664.5,
+          "deflate": 4664010.5,
+          "inflate": 1551167.0,
+          "fnmatch": 2320444.25,
+          "varint": 2507451.25,
+          "bfs": 903899.25,
+          "reverse": 849177.0,
+          "find": 573457.25,
+          "sort": 940499.0,
+          "transition": 1581726.5,
+          "state": 2203901.75
+        },
+        {
+          "physics": 307281.25,
+          "skin": 842946.75,
+          "cull": 1200113.5,
+          "intloop": 1752771.25,
+          "fp32": 271784.0,
+          "fma": 234667.0,
+          "hdr": 1062153.5,
+          "alpha": 363018.75,
+          "rgb565": 251251.5,
+          "deflate": 4628173.25,
+          "inflate": 1521277.0,
+          "fnmatch": 2309271.5,
+          "varint": 2495658.25,
+          "bfs": 896511.25,
+          "reverse": 843869.5,
+          "find": 566865.25,
+          "sort": 932709.0,
+          "transition": 1579069.25,
+          "state": 2205106.5
+        }
+      ],
+      "runs": [
+        141.47578791715887,
+        139.9299278695383,
+        141.24073085035755
+      ],
+      "native_speed": 100.16837755428494,
+      "core": 41657.987919,
+      "core_runs": [
+        41657.987919,
+        41502.386387,
+        41922.129644
+      ],
+      "core_pct": 122.71401791314435,
+      "bridge": "3133acaeb044e39a974f10f0fde68fb6298e7dd976f93e73dab7b5e76a1c88cd",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "5bd803e4dadeefb7fdaa132f0e3e3f44aea0db7d9ff2b489e40a9f5fd0d257dd",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 746436,
+        "exact": 597904,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 184436
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90112
+          },
+          "special": {
+            "total": 458752,
+            "value": 437188,
+            "exact": 323356
+          }
+        },
+        "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 10124
+    },
+    {
+      "id": "v1.2.4",
+      "name": "v1.2.4",
+      "speed": 140.67517891083455,
+      "eff": 58.25626310902685,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 314.8366604323424,
+        "skin": 179.8151458120655,
+        "cull": 126.03224984058339,
+        "intloop": 99.87113801304125,
+        "fp32": 119.60153277604289,
+        "fma": 149.56761956858054,
+        "hdr": 177.84227756644538,
+        "alpha": 188.22913618200266,
+        "rgb565": 246.46566223957095,
+        "deflate": 109.83915339697052,
+        "inflate": 107.28541395440587,
+        "fnmatch": 214.4183056501094,
+        "varint": 104.80076576767286,
+        "bfs": 116.98623086905904,
+        "reverse": 84.99851797103332,
+        "find": 160.7426026061907,
+        "sort": 91.40562490508113,
+        "transition": 133.34408951675474,
+        "state": 120.69748447028155
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 307036.75,
+        "skin": 845369.0,
+        "cull": 1203215.25,
+        "intloop": 1767200.75,
+        "fp32": 274991.25,
+        "fma": 236741.75,
+        "hdr": 1065593.5,
+        "alpha": 365621.0,
+        "rgb565": 252084.0,
+        "deflate": 4766342.5,
+        "inflate": 1536041.75,
+        "fnmatch": 2170794.25,
+        "varint": 2491878.5,
+        "bfs": 898658.75,
+        "reverse": 851029.25,
+        "find": 571907.5,
+        "sort": 981101.0,
+        "transition": 1580486.25,
+        "state": 2296524.25
+      },
+      "paired_ns": {
+        "physics": 185399.0,
+        "skin": 530378.25,
+        "cull": 880501.25,
+        "intloop": 2103165.0,
+        "fp32": 163492.0,
+        "fma": 115982.0,
+        "hdr": 187519.25,
+        "alpha": 85054.5,
+        "rgb565": 109304.75,
+        "deflate": 3762739.0,
+        "inflate": 999677.0,
+        "fnmatch": 893154.0,
+        "varint": 2301313.75,
+        "bfs": 776762.5,
+        "reverse": 716210.0,
+        "find": 420376.0,
+        "sort": 358691.5,
+        "transition": 1173388.25,
+        "state": 1653296.5
+      },
+      "per_boot": [
+        {
+          "physics": 307921.75,
+          "skin": 851027.25,
+          "cull": 1219087.25,
+          "intloop": 1790253.75,
+          "fp32": 278684.0,
+          "fma": 241029.5,
+          "hdr": 1070171.0,
+          "alpha": 369028.75,
+          "rgb565": 252231.25,
+          "deflate": 4792630.5,
+          "inflate": 1542836.5,
+          "fnmatch": 2179981.75,
+          "varint": 2510748.5,
+          "bfs": 903669.0,
+          "reverse": 851029.25,
+          "find": 584530.0,
+          "sort": 983603.5,
+          "transition": 1571968.5,
+          "state": 2328611.25
+        },
+        {
+          "physics": 307509.0,
+          "skin": 843721.75,
+          "cull": 1203855.25,
+          "intloop": 1759785.75,
+          "fp32": 274006.5,
+          "fma": 236741.75,
+          "hdr": 1063991.5,
+          "alpha": 365618.0,
+          "rgb565": 252381.5,
+          "deflate": 4779047.5,
+          "inflate": 1532209.25,
+          "fnmatch": 2166789.25,
+          "varint": 2490153.5,
+          "bfs": 894731.25,
+          "reverse": 856681.75,
+          "find": 569017.5,
+          "sort": 1012201.25,
+          "transition": 1582869.25,
+          "state": 2285166.5
+        },
+        {
+          "physics": 304893.5,
+          "skin": 841751.75,
+          "cull": 1197320.5,
+          "intloop": 1762403.0,
+          "fp32": 274041.5,
+          "fma": 236146.25,
+          "hdr": 1063326.0,
+          "alpha": 364236.25,
+          "rgb565": 251351.5,
+          "deflate": 4736167.0,
+          "inflate": 1517527.0,
+          "fnmatch": 2171237.0,
+          "varint": 2484808.25,
+          "bfs": 895511.75,
+          "reverse": 846271.75,
+          "find": 568380.25,
+          "sort": 978593.75,
+          "transition": 1551587.25,
+          "state": 2273949.0
+        }
+      ],
+      "runs": [
+        140.67005795671224,
+        140.2873746660964,
+        140.99157911676846
+      ],
+      "native_speed": 99.81003246652972,
+      "core": 41487.320438,
+      "core_runs": [
+        41307.37853,
+        41487.320438,
+        41760.192097
+      ],
+      "core_pct": 122.21127418098553,
+      "bridge": "1b2954856d85f0e93eef6c4360c04346272926eb97c9cdc317ab1af582470b9f",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "84033bce17fbe69c5304fb59ef0fafde82cd3e731c7adf28ee2d94dc1ae9a797",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 746436,
+        "exact": 597904,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 184436
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 90112
+          },
+          "special": {
+            "total": 458752,
+            "value": 437188,
+            "exact": 323356
+          }
+        },
+        "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746436,
+            "exact": 597904,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 90112
+              },
+              "special": {
+                "total": 458752,
+                "value": 437188,
+                "exact": 323356
+              }
+            },
+            "sha256": "9518412d8784b05ef433e63ed517f4c3719a1d200220e9f9d7afca90c0d4ee41",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 10124
+    },
+    {
+      "id": "v1.2.5",
+      "name": "v1.2.5",
+      "speed": 141.0924195727868,
+      "eff": 58.375822991353964,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 313.93943281286914,
+        "skin": 179.90984987998922,
+        "cull": 125.75554307486487,
+        "intloop": 100.13217736645214,
+        "fp32": 120.37513176002108,
+        "fma": 148.97625604012092,
+        "hdr": 178.15073299750836,
+        "alpha": 187.43210846576878,
+        "rgb565": 247.57841172181023,
+        "deflate": 110.04654945424296,
+        "inflate": 107.25067713044103,
+        "fnmatch": 214.65834827065117,
+        "varint": 105.06767470717979,
+        "bfs": 117.39308247470741,
+        "reverse": 85.50436793619816,
+        "find": 162.89800346510813,
+        "sort": 93.6819527156496,
+        "transition": 133.32616350838512,
+        "state": 120.85339765251553
+      },
+      "checks": 2280,
+      "checks_total": 2280,
+      "failures": [],
+      "ns": {
+        "physics": 307914.25,
+        "skin": 844924.0,
+        "cull": 1205862.75,
+        "intloop": 1762593.75,
+        "fp32": 273224.0,
+        "fma": 237681.5,
+        "hdr": 1063748.5,
+        "alpha": 367175.75,
+        "rgb565": 250951.0,
+        "deflate": 4757359.75,
+        "inflate": 1536539.25,
+        "fnmatch": 2168366.75,
+        "varint": 2485548.25,
+        "bfs": 895544.25,
+        "reverse": 845994.5,
+        "find": 564340.25,
+        "sort": 957261.75,
+        "transition": 1580698.75,
+        "state": 2293561.5
+      },
+      "paired_ns": {
+        "physics": 186434.0,
+        "skin": 530380.5,
+        "cull": 872806.5,
+        "intloop": 2104701.75,
+        "fp32": 164052.0,
+        "fma": 114561.75,
+        "hdr": 187699.25,
+        "alpha": 85147.5,
+        "rgb565": 109174.5,
+        "deflate": 3746746.0,
+        "inflate": 999146.5,
+        "fnmatch": 892714.0,
+        "varint": 2301599.0,
+        "bfs": 773959.5,
+        "reverse": 715620.0,
+        "find": 418835.75,
+        "sort": 358948.5,
+        "transition": 1184368.0,
+        "state": 1647421.25
+      },
+      "per_boot": [
+        {
+          "physics": 309279.0,
+          "skin": 849869.25,
+          "cull": 1211785.5,
+          "intloop": 1789768.0,
+          "fp32": 279521.75,
+          "fma": 241166.25,
+          "hdr": 1067618.5,
+          "alpha": 367393.5,
+          "rgb565": 252638.75,
+          "deflate": 4757359.75,
+          "inflate": 1546199.5,
+          "fnmatch": 2181207.25,
+          "varint": 2502566.0,
+          "bfs": 907088.75,
+          "reverse": 849086.75,
+          "find": 575323.25,
+          "sort": 963796.75,
+          "transition": 1580621.5,
+          "state": 2295649.0
+        },
+        {
+          "physics": 306626.5,
+          "skin": 840827.0,
+          "cull": 1203357.75,
+          "intloop": 1757158.5,
+          "fp32": 273023.75,
+          "fma": 237363.75,
+          "hdr": 1062701.0,
+          "alpha": 366725.5,
+          "rgb565": 251476.25,
+          "deflate": 4703407.75,
+          "inflate": 1531657.0,
+          "fnmatch": 2165037.0,
+          "varint": 2485101.25,
+          "bfs": 894052.0,
+          "reverse": 845697.0,
+          "find": 562585.0,
+          "sort": 952393.75,
+          "transition": 1575756.5,
+          "state": 2301911.5
+        },
+        {
+          "physics": 308996.5,
+          "skin": 846071.5,
+          "cull": 1205070.0,
+          "intloop": 1762593.75,
+          "fp32": 272731.5,
+          "fma": 237289.75,
+          "hdr": 1059469.0,
+          "alpha": 365221.25,
+          "rgb565": 250197.0,
+          "deflate": 4802722.25,
+          "inflate": 1525389.0,
+          "fnmatch": 2167464.25,
+          "varint": 2484468.25,
+          "bfs": 893764.25,
+          "reverse": 844421.5,
+          "find": 562812.25,
+          "sort": 959351.5,
+          "transition": 1598223.5,
+          "state": 2291574.0
+        }
+      ],
+      "runs": [
+        141.08745490752983,
+        141.12616783990376,
+        140.69296750628638
+      ],
+      "native_speed": 99.90103980824244,
+      "core": 41603.827552,
+      "core_runs": [
+        41603.827552,
+        41734.049768,
+        41560.600551
+      ],
+      "core_pct": 122.55447501205313,
+      "bridge": "0369364226738901de94a707a01bd395c945bcf80a602e14f209d11bc497ba00",
+      "runner": "f9d47b73c516b6d671132a8c6f37c8c2c83b012aedb9ea149295ea6baa4b1ac2",
+      "manifest": "b083b46670c7671253fb2b1b54881977a534f69ab054910e2eb5e8171e91c8bf",
+      "reproducible": true,
+      "suite": {
+        "total": 768000,
+        "value": 746946,
+        "exact": 661624,
+        "groups": {
+          "int": {
+            "total": 194560,
+            "value": 194560,
+            "exact": 184436
+          },
+          "typical": {
+            "total": 114688,
+            "value": 114688,
+            "exact": 110592
+          },
+          "special": {
+            "total": 458752,
+            "value": 437698,
+            "exact": 366596
+          }
+        },
+        "sha256": "c220b39668f3a627cbe753c43fd5f870a655773275a2743ba831b55a3f4dab3a",
+        "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+        "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+        "exit_code": 0
+      },
+      "fma": {
+        "total": 65536,
+        "value": 65536,
+        "exact": 65536,
+        "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+        "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+        "exit_code": 0
+      },
+      "accuracies": [
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746946,
+            "exact": 661624,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 110592
+              },
+              "special": {
+                "total": 458752,
+                "value": 437698,
+                "exact": 366596
+              }
+            },
+            "sha256": "c220b39668f3a627cbe753c43fd5f870a655773275a2743ba831b55a3f4dab3a",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746946,
+            "exact": 661624,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 110592
+              },
+              "special": {
+                "total": 458752,
+                "value": 437698,
+                "exact": 366596
+              }
+            },
+            "sha256": "c220b39668f3a627cbe753c43fd5f870a655773275a2743ba831b55a3f4dab3a",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        },
+        {
+          "suite": {
+            "total": 768000,
+            "value": 746946,
+            "exact": 661624,
+            "groups": {
+              "int": {
+                "total": 194560,
+                "value": 194560,
+                "exact": 184436
+              },
+              "typical": {
+                "total": 114688,
+                "value": 114688,
+                "exact": 110592
+              },
+              "special": {
+                "total": 458752,
+                "value": 437698,
+                "exact": 366596
+              }
+            },
+            "sha256": "c220b39668f3a627cbe753c43fd5f870a655773275a2743ba831b55a3f4dab3a",
+            "reference_sha256": "94602d085da6f01bd8f681ecbf1f13b9bbfb03ab37009d74c9ed09db22a32fa8",
+            "program_sha256": "8929bb5e0e4965fcff680f1d9424351d2412e7782de7dd2bf22515c38fca2e9b",
+            "exit_code": 0
+          },
+          "fma": {
+            "total": 65536,
+            "value": 65536,
+            "exact": 65536,
+            "sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "reference_sha256": "4dcbd96d80bb399f2785d8b61e8bdb09f46da9d587289d663f26b9aefa944054",
+            "program_sha256": "209814df9d83fa5ec236c6d16f2c12c22f219e93f36fa90cfc3dd92fce8474ed",
+            "exit_code": 0
+          }
+        }
+      ],
+      "missing_qc": 10124
+    },
+    {
+      "id": "native",
+      "name": "x86_64 原生",
+      "speed": 241.93608924885703,
+      "eff": 100.0,
+      "count": 19,
+      "eff_count": 19,
+      "pct": {
+        "physics": 520.9246525513696,
+        "skin": 287.28820406306124,
+        "cull": 173.4215037556151,
+        "intloop": 83.97541626134283,
+        "fp32": 199.93267569288565,
+        "fma": 308.85825312160637,
+        "hdr": 1011.3583814643297,
+        "alpha": 807.591501695671,
+        "rgb565": 569.7025408731214,
+        "deflate": 140.72729929000766,
+        "inflate": 165.0377280167767,
+        "fnmatch": 518.3134252777695,
+        "varint": 113.57817261460723,
+        "bfs": 134.66697110533332,
+        "reverse": 101.22794619273357,
+        "find": 220.28331585098692,
+        "sort": 249.95599618982052,
+        "transition": 179.30270532060638,
+        "state": 169.33012858987317
+      },
+      "checks": null,
+      "checks_total": null,
+      "failures": [],
+      "ns": {
+        "physics": 185567.0,
+        "skin": 529120.75,
+        "cull": 874424.0,
+        "intloop": 2101714.5,
+        "fp32": 164502.25,
+        "fma": 114644.5,
+        "hdr": 187379.25,
+        "alpha": 85217.0,
+        "rgb565": 109057.0,
+        "deflate": 3720181.0,
+        "inflate": 998528.5,
+        "fnmatch": 898024.25,
+        "varint": 2299304.25,
+        "bfs": 780671.75,
+        "reverse": 714587.5,
+        "find": 417325.75,
+        "sort": 358775.75,
+        "transition": 1175378.25,
+        "state": 1636948.5
+      },
+      "paired_ns": {
+        "physics": 185567.0,
+        "skin": 529120.75,
+        "cull": 874424.0,
+        "intloop": 2101714.5,
+        "fp32": 164502.25,
+        "fma": 114644.5,
+        "hdr": 187379.25,
+        "alpha": 85217.0,
+        "rgb565": 109057.0,
+        "deflate": 3720181.0,
+        "inflate": 998528.5,
+        "fnmatch": 898024.25,
+        "varint": 2299304.25,
+        "bfs": 780671.75,
+        "reverse": 714587.5,
+        "find": 417325.75,
+        "sort": 358775.75,
+        "transition": 1175378.25,
+        "state": 1636948.5
+      },
+      "per_boot": [
+        {
+          "physics": 186392.0,
+          "skin": 532090.75,
+          "cull": 879214.25,
+          "intloop": 2151419.25,
+          "fp32": 167314.5,
+          "fma": 97637.25,
+          "hdr": 189002.0,
+          "alpha": 85601.75,
+          "rgb565": 109829.5,
+          "deflate": 3754363.75,
+          "inflate": 1012949.0,
+          "fnmatch": 906667.0,
+          "varint": 2328136.25,
+          "bfs": 785107.0,
+          "reverse": 718014.75,
+          "find": 423270.5,
+          "sort": 360116.0,
+          "transition": 1176063.25,
+          "state": 1651416.0
+        },
+        {
+          "physics": 184554.0,
+          "skin": 527490.75,
+          "cull": 863959.5,
+          "intloop": 2095578.5,
+          "fp32": 164325.0,
+          "fma": 114805.0,
+          "hdr": 187379.25,
+          "alpha": 84819.5,
+          "rgb565": 108959.25,
+          "deflate": 3720181.0,
+          "inflate": 995353.75,
+          "fnmatch": 893781.5,
+          "varint": 2291729.0,
+          "bfs": 773422.0,
+          "reverse": 713015.0,
+          "find": 413871.0,
+          "sort": 358869.25,
+          "transition": 1173778.5,
+          "state": 1636948.5
+        },
+        {
+          "physics": 185474.75,
+          "skin": 529120.75,
+          "cull": 874424.0,
+          "intloop": 2095084.5,
+          "fp32": 162439.0,
+          "fma": 115609.5,
+          "hdr": 187019.5,
+          "alpha": 85697.0,
+          "rgb565": 108379.25,
+          "deflate": 3696134.0,
+          "inflate": 994546.25,
+          "fnmatch": 891911.75,
+          "varint": 2290706.25,
+          "bfs": 780671.75,
+          "reverse": 712127.25,
+          "find": 413048.75,
+          "sort": 357036.25,
+          "transition": 1178323.0,
+          "state": 1630053.75
+        }
+      ],
+      "runs": [
+        243.74832122474785,
+        242.22962473200363,
+        241.8528801153193
+      ],
+      "native_speed": null,
+      "core": 50346.129641,
+      "core_runs": [
+        49650.892164,
+        50346.129641,
+        50947.301385
+      ],
+      "core_pct": 148.30711139088226,
+      "bridge": null,
+      "runner": null,
+      "manifest": null,
+      "reproducible": null,
+      "suite": null,
+      "fma": null,
+      "accuracies": []
+    }
+  ],
+  "changes": {
+    "before": "v1.2.4",
+    "after": "v1.2.5",
+    "totals": {
+      "total": 768000,
+      "changed": 70224,
+      "bits_gained": 510,
+      "bits_lost": 0,
+      "strict_gained": 63720,
+      "strict_lost": 0,
+      "strict_net": 63720,
+      "flags_only_gained": 63289,
+      "remaining_bits_diff": 21054,
+      "remaining_only_fpsr_diff": 85322
+    },
+    "opcodes": [
+      {
+        "opcode": "FRINTA",
+        "total": 20480,
+        "changed": 16592,
+        "bits_gained": 510,
+        "bits_lost": 0,
+        "strict_gained": 14264,
+        "strict_lost": 0,
+        "strict_net": 14264,
+        "flags_only_gained": 13833,
+        "remaining_bits_diff": 840,
+        "remaining_only_fpsr_diff": 1808
+      },
+      {
+        "opcode": "FRINTM",
+        "total": 20480,
+        "changed": 13304,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 12280,
+        "strict_lost": 0,
+        "strict_net": 12280,
+        "flags_only_gained": 12280,
+        "remaining_bits_diff": 840,
+        "remaining_only_fpsr_diff": 1808
+      },
+      {
+        "opcode": "FRINTN",
+        "total": 20480,
+        "changed": 13304,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 12280,
+        "strict_lost": 0,
+        "strict_net": 12280,
+        "flags_only_gained": 12280,
+        "remaining_bits_diff": 840,
+        "remaining_only_fpsr_diff": 1808
+      },
+      {
+        "opcode": "FRINTP",
+        "total": 20480,
+        "changed": 13304,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 12280,
+        "strict_lost": 0,
+        "strict_net": 12280,
+        "flags_only_gained": 12280,
+        "remaining_bits_diff": 840,
+        "remaining_only_fpsr_diff": 1808
+      },
+      {
+        "opcode": "FRINTZ",
+        "total": 20480,
+        "changed": 13304,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 12280,
+        "strict_lost": 0,
+        "strict_net": 12280,
+        "flags_only_gained": 12280,
+        "remaining_bits_diff": 840,
+        "remaining_only_fpsr_diff": 1808
+      },
+      {
+        "opcode": "FCMPE",
+        "total": 10240,
+        "changed": 416,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 336,
+        "strict_lost": 0,
+        "strict_net": 336,
+        "flags_only_gained": 336,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 1136
+      },
+      {
+        "opcode": "ADC",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ADCS",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ADD",
+        "total": 6144,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ADDS",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "AND",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ANDS",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ASR",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "BIC",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "CLS",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "CLZ",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "CMEQ",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "CMGT",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "CMHI",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "CMP",
+        "total": 8192,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "CNT",
+        "total": 1024,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "EOR",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "EXT",
+        "total": 1024,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "EXTR",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "FABS",
+        "total": 40960,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 840,
+        "remaining_only_fpsr_diff": 1808
+      },
+      {
+        "opcode": "FADD",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 1840,
+        "remaining_only_fpsr_diff": 2760
+      },
+      {
+        "opcode": "FADDP",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 1320,
+        "remaining_only_fpsr_diff": 1692
+      },
+      {
+        "opcode": "FCMEQ",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2160
+      },
+      {
+        "opcode": "FCMGE",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2160
+      },
+      {
+        "opcode": "FCMGT",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2160
+      },
+      {
+        "opcode": "FCMP",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2272
+      },
+      {
+        "opcode": "FCVT",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 160,
+        "remaining_only_fpsr_diff": 968
+      },
+      {
+        "opcode": "FCVTNS",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 14512
+      },
+      {
+        "opcode": "FCVTZS",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 1912
+      },
+      {
+        "opcode": "FDIV",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 1792,
+        "remaining_only_fpsr_diff": 3180
+      },
+      {
+        "opcode": "FMADD",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 512,
+        "remaining_only_fpsr_diff": 608
+      },
+      {
+        "opcode": "FMAX",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 3168
+      },
+      {
+        "opcode": "FMAXNM",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 3168
+      },
+      {
+        "opcode": "FMAXP",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2160
+      },
+      {
+        "opcode": "FMIN",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 3168
+      },
+      {
+        "opcode": "FMINNM",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 3168
+      },
+      {
+        "opcode": "FMINP",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2160
+      },
+      {
+        "opcode": "FMLA",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 1562,
+        "remaining_only_fpsr_diff": 1396
+      },
+      {
+        "opcode": "FMLS",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 1988,
+        "remaining_only_fpsr_diff": 1336
+      },
+      {
+        "opcode": "FMSUB",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 616,
+        "remaining_only_fpsr_diff": 580
+      },
+      {
+        "opcode": "FMUL",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 2152,
+        "remaining_only_fpsr_diff": 2810
+      },
+      {
+        "opcode": "FNEG",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "FNMADD",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 768,
+        "remaining_only_fpsr_diff": 556
+      },
+      {
+        "opcode": "FNMSUB",
+        "total": 10240,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 664,
+        "remaining_only_fpsr_diff": 560
+      },
+      {
+        "opcode": "FRINTX",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 840,
+        "remaining_only_fpsr_diff": 1808
+      },
+      {
+        "opcode": "FSUB",
+        "total": 20480,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 1800,
+        "remaining_only_fpsr_diff": 2792
+      },
+      {
+        "opcode": "LSL",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "LSR",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "MADD",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "MLA",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "MLS",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "MSUB",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "MUL",
+        "total": 5120,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ORR",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "RBIT",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "REV",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "REV64",
+        "total": 1024,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ROR",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SABD",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SADDL",
+        "total": 1024,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SBC",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SBCS",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SDIV",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SMAX",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SMIN",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SMULH",
+        "total": 1024,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SQADD",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2210
+      },
+      {
+        "opcode": "SQRSHL",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SQSHL",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SQSUB",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2159
+      },
+      {
+        "opcode": "SRSHL",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SSHL",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SUB",
+        "total": 6144,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "SUBS",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "TBL",
+        "total": 1024,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "TRN1",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "TRN2",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UABD",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UDIV",
+        "total": 2048,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UMAX",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UMIN",
+        "total": 3072,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UMULH",
+        "total": 1024,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UMULL2",
+        "total": 1024,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UQADD",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2872
+      },
+      {
+        "opcode": "UQRSHL",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UQSHL",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UQSUB",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 2883
+      },
+      {
+        "opcode": "URSHL",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "USHL",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UZP1",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "UZP2",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ZIP1",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      },
+      {
+        "opcode": "ZIP2",
+        "total": 4096,
+        "changed": 0,
+        "bits_gained": 0,
+        "bits_lost": 0,
+        "strict_gained": 0,
+        "strict_lost": 0,
+        "strict_net": 0,
+        "flags_only_gained": 0,
+        "remaining_bits_diff": 0,
+        "remaining_only_fpsr_diff": 0
+      }
+    ]
+  },
+  "record_id": "fedf01839e851fb719e609905ce6ef76e854c27819504c5cba7ea09fab4c124f"
+}
